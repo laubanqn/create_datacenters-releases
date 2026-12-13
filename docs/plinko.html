@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plinko</title>
+<!--
+  Reglas del juego para Create: Data Centers. El servidor sortea en qué casillero cae la bola
+  (16 filas: cada casillero sale con la probabilidad de una bola real, C(16,k) / 65536) y paga según el riesgo.
+  Retorno promedio: bajo 98,4 %, medio 98,9 %, alto 97,9 %. Cambiá maxBet según la plata que tenga la casa:
+  para aceptar una apuesta, la casa necesita poder pagar el premio máximo (apuesta x 800 en riesgo alto).
+-->
+<script type="application/dc-casino">
+{
+  "plinko": {
+    "minBet": 0.1,
+    "maxBet": 50,
+    "outcomes": {"b0":1,"b1":16,"b2":120,"b3":560,"b4":1820,"b5":4368,"b6":8008,"b7":11440,"b8":12870,
+                 "b9":11440,"b10":8008,"b11":4368,"b12":1820,"b13":560,"b14":120,"b15":16,"b16":1},
+    "bets": {
+      "bajo":  {"b0":15,"b1":8,"b2":3,"b3":2,"b4":1.4,"b5":1.2,"b6":1.1,"b7":1,"b8":0.4,
+                "b9":1,"b10":1.1,"b11":1.2,"b12":1.4,"b13":2,"b14":3,"b15":8,"b16":15},
+      "medio": {"b0":100,"b1":40,"b2":10,"b3":5,"b4":3,"b5":1.5,"b6":1,"b7":0.5,"b8":0.3,
+                "b9":0.5,"b10":1,"b11":1.5,"b12":3,"b13":5,"b14":10,"b15":40,"b16":100},
+      "alto":  {"b0":800,"b1":120,"b2":26,"b3":9,"b4":4,"b5":2,"b6":0.2,"b7":0.2,"b8":0.2,
+                "b9":0.2,"b10":0.2,"b11":2,"b12":4,"b13":9,"b14":26,"b15":120,"b16":800}
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1622; color: #e5eef7; font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
+  #app { display: flex; height: 100%; }
+  #panel { width: 250px; background: #152536; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  #panel h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: 2px; color: #3ddc97; }
+  label { font-size: 12px; color: #8aa3b8; text-transform: uppercase; letter-spacing: 1px; }
+  .row { display: flex; gap: 6px; }
+  input, select { width: 100%; background: #0b1622; color: #fff; border: 2px solid #26405a; border-radius: 6px; padding: 9px; font-size: 16px; }
+  .small { width: 54px; background: #26405a; color: #fff; border: 0; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  .small:hover { background: #33547a; }
+  #bet { background: #3ddc97; color: #062016; border: 0; border-radius: 8px; padding: 14px; font-size: 18px; font-weight: 800; cursor: pointer; }
+  #bet:hover { filter: brightness(1.08); }
+  #bet:disabled { background: #2b5a48; color: #7aa591; cursor: default; }
+  #balance { font-size: 15px; background: #0b1622; padding: 10px; border-radius: 6px; }
+  #balance b { color: #ffd166; }
+  #msg { min-height: 40px; font-size: 14px; color: #b8c7d6; }
+  #history { display: flex; flex-wrap: wrap; gap: 4px; }
+  #history span { font-size: 12px; font-weight: bold; padding: 3px 6px; border-radius: 4px; color: #111; }
+  #board { flex: 1; position: relative; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #demo { font-size: 11px; color: #ffb347; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="panel">
+    <h1>PLINKO</h1>
+    <div id="balance">Billetera: <b id="bal">...</b></div>
+    <label>Apuesta (DC)</label>
+    <div class="row">
+      <input id="amount" type="number" value="1" min="0.1" max="50" step="0.1">
+      <button class="small" onclick="scaleBet(0.5)">½</button>
+      <button class="small" onclick="scaleBet(2)">2×</button>
+    </div>
+    <label>Riesgo</label>
+    <select id="risk" onchange="drawBuckets()">
+      <option value="bajo">Bajo</option>
+      <option value="medio" selected>Medio</option>
+      <option value="alto">Alto</option>
+    </select>
+    <button id="bet" onclick="drop()">Apostar</button>
+    <div id="msg">Elegí cuánto apostar y soltá la bola.</div>
+    <label>Últimos</label>
+    <div id="history"></div>
+    <div id="demo"></div>
+  </div>
+  <div id="board"><canvas id="c"></canvas></div>
+</div>
+<script>
+const ROWS = 16;
+const TABLES = {
+  bajo:  [15,8,3,2,1.4,1.2,1.1,1,0.4,1,1.1,1.2,1.4,2,3,8,15],
+  medio: [100,40,10,5,3,1.5,1,0.5,0.3,0.5,1,1.5,3,5,10,40,100],
+  alto:  [800,120,26,9,4,2,0.2,0.2,0.2,0.2,0.2,2,4,9,26,120,800]
+};
+
+// ---- outside the game (a normal browser) it plays for fun with a fake wallet
+const inGame = typeof window.dcCasino !== 'undefined';
+let demoBalance = 100;
+if (!inGame) {
+  document.getElementById('demo').textContent = 'Modo demo: fuera del juego se juega con saldo de prueba.';
+  window.dcCasino = {
+    balance: () => Promise.resolve({balance: demoBalance}),
+    bet: (game, risk, amount) => new Promise((res, rej) => {
+      if (amount > demoBalance) return rej({error: 'no_money'});
+      let k = 0; for (let i = 0; i < ROWS; i++) if (Math.random() < 0.5) k++;
+      const mult = TABLES[risk][k], payout = Math.round(amount * mult * 100) / 100;
+      demoBalance = Math.round((demoBalance - amount + payout) * 100) / 100;
+      res({ok: true, outcome: 'b' + k, multiplier: mult, payout, bet: amount, balance: demoBalance});
+    })
+  };
+}
+
+// ---- board drawing
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+let W = 0, H = 0, gap = 0, top0 = 0, pegR = 0, flash = {};
+const balls = [];
+
+function resize() {
+  const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  W = r.width; H = r.height;
+  gap = Math.min(W / (ROWS + 3), (H - 70) / (ROWS + 2));
+  top0 = 30; pegR = Math.max(2, gap * 0.12);
+}
+window.addEventListener('resize', resize);
+
+function pegY(row) { return top0 + (row + 1) * gap; }
+
+function bucketColor(i) {
+  const d = Math.abs(i - ROWS / 2) / (ROWS / 2);         // 0 in the middle, 1 at the edges
+  const r = Math.round(255), g = Math.round(200 - d * 170), b = Math.round(60 - d * 40);
+  return `rgb(${r},${g},${Math.max(10, b)})`;
+}
+
+function drawBuckets() {
+  const t = TABLES[document.getElementById('risk').value], y = pegY(ROWS) + gap * 0.35, h = gap * 0.9;
+  for (let i = 0; i <= ROWS; i++) {
+    const x = W / 2 + (i - ROWS / 2) * gap, f = flash[i] ? Math.min(1, (flash[i] - performance.now()) / 300) : 0;
+    ctx.fillStyle = bucketColor(i);
+    const lift = f > 0 ? f * 6 : 0;
+    ctx.beginPath(); ctx.roundRect(x - gap * 0.45, y + lift, gap * 0.9, h, 5); ctx.fill();
+    ctx.fillStyle = '#1a1a1a';
+    ctx.font = `bold ${Math.max(8, gap * 0.3)}px Segoe UI, Arial`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t[i] + '×', x, y + h / 2 + lift);
+  }
+}
+
+function frame(now) {
+  ctx.clearRect(0, 0, W, H);
+  // pegs
+  ctx.fillStyle = '#e8f1fb';
+  for (let row = 0; row < ROWS; row++)          // row r has r + 3 pegs, centred
+    for (let i = 0; i < row + 3; i++) {
+      ctx.beginPath(); ctx.arc(W / 2 + (i - (row + 2) / 2) * gap, pegY(row), pegR, 0, Math.PI * 2); ctx.fill();
+    }
+  drawBuckets();
+  // balls
+  for (let b = balls.length - 1; b >= 0; b--) {
+    const ball = balls[b], t = (now - ball.start) / ball.stepMs, step = Math.floor(t), f = t - step;
+    if (step >= ROWS) {
+      flash[ball.k] = now + 300; land(ball); balls.splice(b, 1); continue;
+    }
+    // from the gap above row `step` to the gap above row step+1, with a little hop
+    const x0 = W / 2 + (ball.pos[step] - step / 2) * gap, x1 = W / 2 + (ball.pos[step + 1] - (step + 1) / 2) * gap;
+    const y0 = pegY(step) - gap * 0.5, y1 = pegY(step + 1) - gap * 0.5;
+    const ease = f * f * (3 - 2 * f);
+    const x = x0 + (x1 - x0) * ease, y = y0 + (y1 - y0) * f - Math.sin(f * Math.PI) * gap * 0.35;
+    ctx.fillStyle = '#ff4d6d';
+    ctx.beginPath(); ctx.arc(x, y, gap * 0.22, 0, Math.PI * 2); ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---- playing
+// the game asks for permission once per page: until then one ball at a time, afterwards as fast as you like
+let allowed = false, asking = false;
+function scaleBet(f) {
+  const a = document.getElementById('amount');
+  a.value = Math.max(0.1, Math.min(50, Math.round(Number(a.value) * f * 10) / 10));
+}
+
+function updateBalance() {
+  dcCasino.balance().then(r => document.getElementById('bal').textContent = r.balance.toFixed(2) + ' DC');
+}
+
+function drop() {
+  if (asking) return;
+  const amount = Number(document.getElementById('amount').value), risk = document.getElementById('risk').value;
+  if (!(amount > 0)) return;
+  if (!allowed) {
+    asking = true;
+    document.getElementById('bet').disabled = true;
+    document.getElementById('msg').textContent = inGame ? 'Permití las apuestas en el cartel...' : '';
+  }
+  dcCasino.bet('plinko', risk, amount).then(r => {
+    allowed = true;
+    const k = Number(r.outcome.slice(1));
+    // a path with exactly k bounces to the right, in random order
+    const moves = Array(ROWS).fill(0).map((_, i) => i < k ? 1 : 0).sort(() => Math.random() - 0.5);
+    const pos = [0]; for (const m of moves) pos.push(pos[pos.length - 1] + m);
+    balls.push({k, pos, start: performance.now(), stepMs: 140, result: r});
+    if (document.getElementById('msg').textContent.startsWith('Permit')) document.getElementById('msg').textContent = '';
+  }).catch(e => {
+    const why = {cancelled: 'Apuesta cancelada.', no_money: 'No te alcanza la plata.', house_broke: 'La casa no puede pagar ese premio ahora.',
+                 bad_amount: 'Apuesta entre 0,1 y 50 DC.', site_offline: 'El sitio está offline.', own_site: 'No podés jugar en tu propio casino.',
+                 busy: 'Esperá a responder el cartel.'};
+    document.getElementById('msg').textContent = why[e && e.error] || 'No se pudo apostar.';
+  }).finally(() => {
+    if (asking) { asking = false; document.getElementById('bet').disabled = false; }
+  });
+}
+
+function land(ball) {
+  const r = ball.result, h = document.getElementById('history'), s = document.createElement('span');
+  s.textContent = r.multiplier + '×';
+  s.style.background = bucketColor(ball.k);
+  h.prepend(s); while (h.children.length > 12) h.lastChild.remove();
+  document.getElementById('msg').textContent = r.payout > 0 ? `Cayó en ${r.multiplier}× — ganaste ${r.payout.toFixed(2)} DC` : `Cayó en ${r.multiplier}×`;
+  document.getElementById('bal').textContent = r.balance.toFixed(2) + ' DC';
+}
+
+// space also drops a ball
+addEventListener('keydown', e => { if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); drop(); } });
+
+resize(); updateBalance(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
