@@ -1,4 +1,4 @@
-# Create: Data Centers 1.21 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 1.1d (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -50,6 +50,7 @@ Con la mano vacía, clic en un puerto muestra su número y tipo. Con las gafas d
 - **IAs rebeldes y antivirus**: a veces una IA rebelde entra sola a la red de un jugador (o al hacer clic en una publicidad) y se come una parte creciente de su procesamiento. El antivirus *Aegis* se descarga de `aegis.dc` (listado en el navegador), cuesta DataCoins por día, frena la mayoría de las infecciones y elimina las que haya.
 - **Spam de IA rebelde**: una cuenta infectada manda spam con una imagen al azar a los canales de texto de sus comunidades de Diddycord. Las imágenes son links que cargan los administradores en Administración → Amenazas. Diddycord y Messenger muestran las imágenes de los links (.png, .jpg, .gif, .webp).
 - **Publicidad**: en el editor de sitios se activa la publicidad; el sistema le paga al dueño por cada visitante por día. Los anuncios se pueden clickear y son, obviamente, virus.
+- **Energía FE**: el conector de energía funciona con cualquier bloque FE (Forge Energy) de otros mods. En modo AUTO, las baterías y acumuladores (por ejemplo los de Create Crafts & Additions) se cargan con lo que sobra y se descargan cuando falta. **Cable de Xtreme Voltage**: 524.288 FE/t, hasta 48 bloques; se investiga después de Alta tensión.
 - **Cableado múltiple**: con cualquier cable, Shift + clic derecho en un dispositivo y después Shift + clic derecho en otros: une de a pares todos los puertos libres compatibles. El primero queda elegido mientras tenga puertos libres; Shift + clic en el aire o en él mismo lo suelta.
 - **Copiar racks**: en creativo, Ctrl + clic medio sobre un rack da uno con todo lo de adentro (sin enlaces de red, dueño ni contraseña).
 - **Avisos**: los íconos de Messenger y Diddycord muestran los mensajes sin leer; los data centers avisan en el chat *Alertas* del Messenger si se recalientan, pierden internet o la red, o se rompe un servidor.
