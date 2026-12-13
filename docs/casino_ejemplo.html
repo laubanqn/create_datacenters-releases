@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Casino de ejemplo</title>
+<!-- Las reglas de los juegos: el servidor las lee de su copia del sitio y sortea con ellas.
+     outcomes: qué puede salir y qué tan seguido (pesos). bets: cuántas veces la apuesta paga cada resultado. -->
+<script type="application/dc-casino">
+{
+  "ruleta": {
+    "minBet": 1, "maxBet": 100,
+    "outcomes": {"rojo": 18, "negro": 18, "verde": 1},
+    "bets": {"rojo": {"rojo": 2}, "negro": {"negro": 2}, "verde": {"verde": 36}}
+  },
+  "tragamonedas": {
+    "maxBet": 50,
+    "outcomes": {"nada": 70, "cereza": 20, "diamante": 9, "jackpot": 1},
+    "bets": {"girar": {"cereza": 2, "diamante": 5, "jackpot": 50}}
+  }
+}
+</script>
+<style>
+  body { background:#14532d; color:#fff; font-family:sans-serif; text-align:center; }
+  #rueda { width:160px; height:160px; margin:20px auto; border-radius:50%; border:8px solid #facc15;
+           background:conic-gradient(#dc2626 0 48%, #111 48% 97%, #16a34a 97%); transition:transform 2s ease-out; }
+  button { font-size:18px; margin:6px; padding:8px 16px; }
+  #msg { font-size:22px; min-height:30px; }
+</style>
+</head>
+<body>
+<h1>Casino de ejemplo</h1>
+<div id="rueda"></div>
+<div>Apuesta: <input id="monto" type="number" value="10" min="1" max="100"> DC</div>
+<button onclick="jugar('rojo')">Rojo (x2)</button>
+<button onclick="jugar('negro')">Negro (x2)</button>
+<button onclick="jugar('verde')">Verde (x36)</button>
+<div id="msg"></div>
+<div id="saldo"></div>
+<script>
+let vueltas = 0;
+function saldo() { dcCasino.balance().then(r => document.getElementById('saldo').textContent = 'Tu billetera: ' + r.balance + ' DC'); }
+function jugar(color) {
+  const monto = Number(document.getElementById('monto').value);
+  document.getElementById('msg').textContent = 'Esperando confirmación...';
+  dcCasino.bet('ruleta', color, monto).then(r => {
+    // r.outcome: lo que salió, r.payout: lo que ganaste, r.balance: tu billetera
+    vueltas += 5;
+    const angulo = {rojo: 80, negro: 250, verde: 355}[r.outcome];
+    document.getElementById('rueda').style.transform = 'rotate(' + (vueltas * 360 - angulo) + 'deg)';
+    setTimeout(() => {
+      document.getElementById('msg').textContent = 'Salió ' + r.outcome + (r.payout > 0 ? ' ¡Ganaste ' + r.payout + ' DC!' : ' Perdiste.');
+      saldo();
+    }, 2000);
+  }).catch(e => document.getElementById('msg').textContent = 'No se jugó: ' + e.error);
+}
+saldo();
+</script>
+</body>
+</html>

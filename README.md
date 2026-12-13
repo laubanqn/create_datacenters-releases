@@ -1,4 +1,4 @@
-# Create: Data Centers 1.1f (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 1.1g (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -53,6 +53,7 @@ Con la mano vacía, clic en un puerto muestra su número y tipo. Con las gafas d
 - **Energía FE**: el conector de energía funciona con cualquier bloque FE (Forge Energy) de otros mods. En modo AUTO, las baterías y acumuladores (por ejemplo los de Create Crafts & Additions) se cargan con lo que sobra y se descargan cuando falta. **Cable de Xtreme Voltage**: 524.288 FE/t, hasta 48 bloques; se investiga después de Alta tensión.
 - **Calor**: todo genera la mitad de calor por defecto (Administración → Valor de datos → Multiplicador de calor).
 - **Teclado en páginas HTML**: las páginas y juegos HTML detectan el teclado con sus nombres de tecla reales (`e.key`, `e.code`, `e.keyCode`); al abrir una página HTML ya recibe las teclas.
+- **Casinos HTML**: una página HTML puede tomar apuestas con la billetera del juego. El dueño escribe las reglas en un bloque `<script type="application/dc-casino">` (resultados con pesos y cuánto paga cada apuesta) y la página llama a `dcCasino.bet("juego", "apuesta", monto)`, que devuelve `{outcome, payout, balance}` para animar el resultado; `dcCasino.balance()` devuelve el saldo. El jugador confirma cada apuesta en un cartel del juego, el servidor sortea con las reglas guardadas del sitio (nadie puede cambiarlas desde su PC) y la plata va y viene sola entre el jugador y el dueño. La casa no acepta apuestas que no podría pagar. Ejemplo completo: `docs/casino_ejemplo.html`.
 - **Cableado múltiple**: con cualquier cable, Shift + clic derecho en un dispositivo y después Shift + clic derecho en otros: une de a pares todos los puertos libres compatibles. El primero queda elegido mientras tenga puertos libres; Shift + clic en el aire o en él mismo lo suelta.
 - **Copiar racks**: en creativo, Ctrl + clic medio sobre un rack da uno con todo lo de adentro (sin enlaces de red, dueño ni contraseña).
 - **Avisos**: los íconos de Messenger y Diddycord muestran los mensajes sin leer; los data centers avisan en el chat *Alertas* del Messenger si se recalientan, pierden internet o la red, o se rompe un servidor.
