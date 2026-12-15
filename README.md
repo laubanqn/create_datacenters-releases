@@ -1,4 +1,4 @@
-# Create: Data Centers 2.1d (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.2 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,12 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.2: optimizaciones y parches
+
+- **Servidor**: el costo de procesamiento de los sitios HTML se mide una vez por cambio de contenido (antes se volvía a leer cada página entera cada segundo); las empresas se identifican sin recalcular un hash en cada consulta (se hacía muchas veces por segundo, también en la inflación); los bonos de investigación se leen cada 5 segundos por data center en vez de varias veces por tick; el ranking para los logros se calcula una vez por minuto; los casinos se analizan solo cuando cambia la página; el mercado de procesamiento ya no se marca para guardar cada segundo; los escaneos de red de los data centers se reparten entre ticks.
+- **Cliente**: los chats (Messenger, Diddycord, Alertas) arman sus líneas cuando llegan mensajes, no en cada cuadro.
+- **Parches**: el mercado vuelve a mostrar primero las publicaciones más nuevas; NetStorm sugiere los nombres de las empresas; los tests de procesamiento ya no se pisan entre sí.
 
 ## 2.1: investigación, logros y puestos
 
