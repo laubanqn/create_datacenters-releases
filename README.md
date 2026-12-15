@@ -1,4 +1,4 @@
-# Create: Data Centers 2.0 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.0b (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
