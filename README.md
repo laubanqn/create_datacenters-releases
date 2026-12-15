@@ -1,4 +1,4 @@
-# Create: Data Centers 2.1c (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.1d (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -89,6 +89,7 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **App Logros**: 24 logros que pagan DC y puntos de investigación una vez, y un **ranking** de valor de compañía con jugadores y empresas.
 - **Puestos de empresas** en el mundo (raros: más o menos 1 cada 800 chunks, ajustable en Administración): edificios con *servidores corporativos* (y guardias). Romper uno (pico de diamante) daña a esa empresa como un DDoS, cuenta para la recompensa y suelta data shards y datos de investigación.
 - **Cada empresa tiene su estética** para reconocerla de lejos: colores de paredes, franja, ventanas y techo, y un mástil de su color con una luz arriba (Nubeterra blanco y celeste, PixelCorp violeta, DataNorte verde, Quantix negro y cian, Ferrobyte cobre y naranja, Vortex Labs rojo y negro). Los puestos **escalan con el nivel de la empresa** al generarse: chico (nivel 0-3), mediano (4-7, dos filas de servidores, más guardias) o grande (8-10, servidores más altos, obsidiana y tres guardias). Los servidores de empresas grandes resisten más pero sueltan más datos.
+- **Logos**: cada empresa tiene su logo (Nubeterra una nube, PixelCorp una P de píxeles, DataNorte una flecha al norte, Quantix una Q, Ferrobyte un engranaje, Vortex Labs un espiral). Está en las cuatro paredes de sus puestos (arriba de la puerta) y en las apps de Contratos, Logros y Administración. Los bloques de logo se pueden juntar y poner como decoración.
 - `/datacenters outpost [empresa]` (OP) construye un puesto donde estás (sirve en mundos planos).
 - **Las empresas crecen**: cada hora sin caer suben de nivel (más defensa y ataques más fuertes, hasta nivel 10); al caer bajan 3.
 - **Monitor**: botón *Racks* en cada data center con temperatura, desgaste, polvo y fallas de cada rack.
