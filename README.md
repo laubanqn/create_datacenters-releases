@@ -1,4 +1,4 @@
-# Create: Data Centers 2.0b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.1 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,17 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.1: investigación, logros y puestos
+
+- **Árbol de investigación** de 41 nodos en 6 ramas (Hardware, Infraestructura, Refrigeración, Operaciones, Economía, Seguridad), dibujado como grafo con líneas de requisitos (arrastrá para moverte). Además de desbloquear piezas, los nodos con esquina dorada dan **bonos permanentes**: más procesamiento, más datos por shard, menos calor y desgaste, minería, puntos de investigación, firewalls, antivirus, menos ataques del rival, más daño y recompensa contra empresas, contratos que pagan más o más contratos a la vez, menos impuesto del mercado, tienda más barata, más pago de publicidad y más sitios. El botón *Bonos* muestra los tuyos; la barra muestra cuánto del árbol investigaste.
+- **App Logros**: 24 logros que pagan DC y puntos de investigación una vez, y un **ranking** de valor de compañía con jugadores y empresas.
+- **Puestos de empresas** en el mundo: edificios con *servidores corporativos* (y guardias). Romper uno (pico de diamante) daña a esa empresa como un DDoS, cuenta para la recompensa y suelta data shards y datos de investigación.
+- **Las empresas crecen**: cada hora sin caer suben de nivel (más defensa y ataques más fuertes, hasta nivel 10); al caer bajan 3.
+- **Monitor**: botón *Racks* en cada data center con temperatura, desgaste, polvo y fallas de cada rack.
+- **Avisos en pantalla**: las alertas aparecen también como notificación (se apagan en `create_datacenters-client.toml`, `alertToasts`).
+- **Búsqueda**: el mercado busca por ítem, nombre o vendedor y ordena por nuevas, precio o precio por unidad; el directorio de sitios tiene buscador.
+- **Estabilidad**: cada sistema del servidor corre aislado: un error se anota en el log en vez de cerrar el mundo.
 
 **Cambio desde 1.0**: los racks ya no aceptan FE ni cables en conectores; hay que enchufar cada servidor a una PDU y a un switch o al controlador.
 
