@@ -1,4 +1,4 @@
-# Create: Data Centers 1.1i (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.0 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -54,6 +54,8 @@ Con la mano vacía, clic en un puerto muestra su número y tipo. Con las gafas d
 - **Calor**: todo genera la mitad de calor por defecto (Administración → Valor de datos → Multiplicador de calor).
 - **Teclado en páginas HTML**: las páginas y juegos HTML detectan el teclado con sus nombres de tecla reales (`e.key`, `e.code`, `e.keyCode`); al abrir una página HTML ya recibe las teclas.
 - **Casinos HTML**: una página HTML puede tomar apuestas con la billetera del juego. El dueño escribe las reglas en un bloque `<script type="application/dc-casino">` (resultados con pesos y cuánto paga cada apuesta) y la página llama a `dcCasino.bet("juego", "apuesta", monto)`, que devuelve `{outcome, payout, balance}` para animar el resultado; `dcCasino.balance()` devuelve el saldo. El jugador da permiso una vez por página en un cartel del juego (después apuesta sin más preguntas hasta salir de la página), el servidor sortea con las reglas guardadas del sitio (nadie puede cambiarlas desde su PC) y la plata va y viene sola entre el jugador y el dueño. La casa no acepta apuestas que no podría pagar. Ejemplo completo: `docs/casino_ejemplo.html`.
+- **Subdominios e indexación**: el dueño de `casino.dc` puede crear subdominios como `plinko.casino.dc` (hasta 30 por sitio, no cuentan como sitios aparte). Los subdominios nacen **no indexados**: no aparecen en la lista del navegador, pero se llega por su dirección o por links. El botón **Indexado: SÍ/NO** (abajo a la derecha, en tu propio sitio) los muestra u oculta. Borrar un sitio borra sus subdominios. En páginas HTML, un `<a href="plinko.casino.dc">` abre ese sitio en el navegador de la PC, y `window.dcSite` dice en qué dominio está la página.
+- **Casino NEON** (`docs/casino/`): lobby + Plinko, Ruleta europea, Dados, Limbo y Tragamonedas, con el mismo estilo y navegación. Subí `lobby.html` como sitio principal (por ejemplo `neon.dc`) y cada juego como subdominio con su nombre: `plinko.neon.dc`, `ruleta.neon.dc`, `dados.neon.dc`, `limbo.neon.dc`, `slots.neon.dc`. Funciona con cualquier nombre de casino. `dcCasino.bet("juego", {apuesta: monto, ...})` juega varias apuestas en un mismo sorteo (como las fichas de una ruleta).
 - **Cableado múltiple**: con cualquier cable, Shift + clic derecho en un dispositivo y después Shift + clic derecho en otros: une de a pares todos los puertos libres compatibles. El primero queda elegido mientras tenga puertos libres; Shift + clic en el aire o en él mismo lo suelta.
 - **Copiar racks**: en creativo, Ctrl + clic medio sobre un rack da uno con todo lo de adentro (sin enlaces de red, dueño ni contraseña).
 - **Avisos**: los íconos de Messenger y Diddycord muestran los mensajes sin leer; los data centers avisan en el chat *Alertas* del Messenger si se recalientan, pierden internet o la red, o se rompe un servidor.
@@ -69,11 +71,22 @@ Con la mano vacía, clic en un puerto muestra su número y tipo. Con las gafas d
 - **Config**: `config/create_datacenters/economy.json` (precios base, overrides, bloqueados, recompensas). Los precios calculados quedan en `prices_computed.json`.
 - Comandos: `/datacenters balance`, `/datacenters give <jugador> <monto>` (OP), y para OP: `/datacenters market settings`, `market set <ajuste> <valor>`, `market price <ítem> <monto|reset>`, `market block|unblock <ítem>`.
 
-**Cambio desde 1.0**: los racks ya no aceptan FE ni cables en conectores; hay que enchufar cada servidor a una PDU y a un switch o al controlador.
+## Empresas (2.0: modo un jugador)
 
+Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vortex Labs) hacen de "resto del mundo", así un mundo de un jugador también tiene clientes y rivales. Todo se ajusta en Administración → *Empresas*.
+- **App Contratos**: ofertas nuevas cada 20 min (entregar data shards o ítems, mantener procesamiento, tener un sitio online). Hasta 3 activos; cumplirlos paga y sube la reputación con esa empresa (pagan más y piden más), perderlos o abandonarlos la baja.
+- **Primeros pasos**: una guía de 9 objetivos (primer data center, internet, procesamiento, sitio, contrato, mercado, alquiler, atacar una empresa) que paga cada uno al cumplirlo.
+- **Clientes**: compran publicaciones del mercado que no sean mucho más caras que la tienda, alquilan ofertas de procesamiento baratas, visitan los sitios listados (cuentan como visitas y la publicidad paga), apuestan en casinos con las reglas del dueño y compran bonos con buen interés.
+- **Rivales**: cada jugador tiene una empresa rival que lo ataca con DDoS o IAs rebeldes (solo si tiene un data center). Cada empresa tiene 3 servidores: atacala con **NetStorm** poniendo su nombre como objetivo (o con *Atacar* desde Contratos). Si caen los 3 queda caída un rato y sus atacantes se reparten una recompensa según el daño.
+- **Eventos mundiales**: ola de calor (torres enfrían 40% menos), ola de frío, boom de la minería, euforia o crisis del mercado (precios ±), fiebre de contratos. Los operadores pueden iniciarlos o terminarlos.
+- **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
+- **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
+- **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+**Cambio desde 1.0**: los racks ya no aceptan FE ni cables en conectores; hay que enchufar cada servidor a una PDU y a un switch o al controlador.
 
 ## Descargas
 
 El `.jar` está en [Releases](../../releases). Copialo en la carpeta `mods` junto con Create.
 
-Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html) y [docs/casino_ejemplo.html](docs/casino_ejemplo.html).
+Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_ejemplo.html](docs/casino_ejemplo.html) y el casino NEON completo en [docs/casino](docs/casino) (`lobby.html` en el dominio principal y cada juego en su subdominio).

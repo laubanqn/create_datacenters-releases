@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>NEON · Lobby</title>
+
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:#070b14;color:#e6edf7;font-family:"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+nav{display:flex;align-items:center;gap:6px;padding:10px 16px;background:#0d1424;border-bottom:1px solid #1d2a44;flex-wrap:wrap}
+nav .logo{font-weight:900;letter-spacing:3px;font-size:20px;margin-right:12px;background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;color:transparent;cursor:pointer}
+nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:#9fb3cf;font-weight:600;font-size:14px}
+nav a:hover{background:#16213a;color:#fff} nav a.on{background:#1b2b4b;color:#22d3ee}
+nav .bal{margin-left:auto;background:#111b30;border:1px solid #23365a;padding:7px 12px;border-radius:8px;font-weight:700}
+nav .bal b{color:#facc15}
+.wrap{display:flex;gap:16px;padding:16px;flex-wrap:wrap}
+.panel{width:260px;background:#0f182b;border:1px solid #1d2a44;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.stage{flex:1;min-width:300px;background:radial-gradient(circle at 50% 30%,#121d36,#080d19);border:1px solid #1d2a44;border-radius:14px;padding:16px;position:relative;min-height:420px}
+label{font-size:11px;color:#7d92b3;text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;background:#070b14;color:#fff;border:2px solid #23365a;border-radius:8px;padding:9px;font-size:16px}
+.row{display:flex;gap:6px} .mini{width:52px;background:#1b2b4b;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.go{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05101a;border:0;border-radius:10px;padding:14px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:1px}
+.go:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.msg{min-height:38px;font-size:14px;color:#b9c8de} .win{color:#3ddc97;font-weight:800} .lose{color:#f87171}
+.hist{display:flex;flex-wrap:wrap;gap:4px} .hist span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:6px;background:#1b2b4b}
+.hist .w{background:#14532d;color:#86efac} .hist .l{background:#3b1220;color:#fca5a5}
+.demo{font-size:11px;color:#fbbf24}
+
+.hero{text-align:center;padding:40px 16px 10px}
+.hero h1{font-size:54px;margin:0;letter-spacing:8px;background:linear-gradient(90deg,#22d3ee,#e879f9,#facc15);-webkit-background-clip:text;color:transparent}
+.hero p{color:#9fb3cf;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:16px 24px 30px}
+.card{background:linear-gradient(160deg,#111c33,#0b1222);border:1px solid #23365a;border-radius:16px;padding:18px;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:#22d3ee}
+.card h2{margin:10px 0 4px} .card p{color:#8ea3c4;margin:0 0 12px;font-size:14px} .card span{color:#22d3ee;font-weight:800}
+.ico{height:90px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900}
+.ico-plinko{background:radial-gradient(circle,#ff4d6d 0 12%,transparent 13%),repeating-radial-gradient(circle at 50% 0,#1e2a46 0 8px,#121b30 8px 16px)}
+.ico-ruleta{background:conic-gradient(#dc2626 0 25%,#111 25% 50%,#dc2626 50% 75%,#111 75%);border:4px solid #facc15}
+.ico-dados{background:#1e293b}.ico-dados::after{content:"⚄";color:#e2e8f0}
+.ico-limbo{background:linear-gradient(135deg,#0ea5e9,#a855f7)}.ico-limbo::after{content:"x100";color:#fff;font-size:34px}
+.ico-slots{background:#3b0764}.ico-slots::after{content:"7 7 7";color:#facc15;font-size:34px}
+.rules{margin:0 24px 30px;color:#7d92b3;font-size:13px;background:#0d1424;border:1px solid #1d2a44;border-radius:12px;padding:14px}
+</style></head>
+<body>
+<nav><span class="logo" onclick="goTo('lobby')">NEON</span><a href="#" class="" onclick="goTo('plinko');return false">Plinko</a><a href="#" class="" onclick="goTo('ruleta');return false">Ruleta</a><a href="#" class="" onclick="goTo('dados');return false">Dados</a><a href="#" class="" onclick="goTo('limbo');return false">Limbo</a><a href="#" class="" onclick="goTo('slots');return false">Tragamonedas</a><span class="bal">Billetera: <b id="bal">...</b></span></nav>
+<div class="hero"><h1>NEON</h1><p>Casino de DataCoins · sorteos en el servidor · pagos automáticos</p></div>
+<div class="grid"><div class="card" onclick="goTo('plinko')"><div class="ico ico-plinko"></div><h2>Plinko</h2><p>Bolas que rebotan hasta x800</p><span>Jugar →</span></div><div class="card" onclick="goTo('ruleta')"><div class="ico ico-ruleta"></div><h2>Ruleta</h2><p>Europea: números, colores, docenas</p><span>Jugar →</span></div><div class="card" onclick="goTo('dados')"><div class="ico ico-dados"></div><h2>Dados</h2><p>Elegí tu chance, mayor o menor</p><span>Jugar →</span></div><div class="card" onclick="goTo('limbo')"><div class="ico ico-limbo"></div><h2>Limbo</h2><p>Apostá a un multiplicador</p><span>Jugar →</span></div><div class="card" onclick="goTo('slots')"><div class="ico ico-slots"></div><h2>Tragamonedas</h2><p>Tres rodillos, jackpot x150</p><span>Jugar →</span></div></div>
+<div class="rules">Cada juego es un subdominio de este sitio. La primera apuesta de cada juego pide permiso en un cartel del juego; después se apuesta sin preguntas hasta salir de la página. Los resultados los sortea el servidor con las reglas publicadas en cada página, y los pagos son automáticos.</div>
+<div class="demo" style="text-align:center"></div>
+<script>
+// ---- shared by every page of the casino
+const GAME = 'lobby';
+const inGame = typeof window.dcCasino !== 'undefined';
+// the lobby is the main site, each game a subdomain of it: works whatever the casino is called
+const SITE = window.dcSite || '';
+const BASE = GAME === 'lobby' ? SITE : SITE.split('.').slice(1).join('.');
+function goTo(game) {
+  if (!inGame) { alert('Fuera del juego los links no navegan (modo demo).'); return; }
+  dcCasino.go(game === 'lobby' ? BASE : game + '.' + BASE);
+}
+let demoBalance = 1000;
+if (!inGame) {
+  // a normal browser: everything works with a test wallet, drawing locally with the same rules
+  const RULES = JSON.parse(document.getElementById('rules') ? document.getElementById('rules').textContent : '{}');
+  window.dcCasino = {
+    balance: () => Promise.resolve({balance: demoBalance}),
+    bet: (game, bet, amount) => new Promise((res, rej) => {
+      const g = RULES[game], stakes = typeof bet === 'object' ? bet : {[bet]: amount};
+      if (!g || Object.keys(stakes).some(b => !g.bets[b])) return rej({error: 'no_game'});
+      const spent = Object.values(stakes).reduce((a, b) => a + b, 0);
+      if (spent > demoBalance) return rej({error: 'no_money'});
+      let total = 0; for (const w of Object.values(g.outcomes)) total += w;
+      let r = Math.random() * total, out = null;
+      for (const [k, w] of Object.entries(g.outcomes)) { r -= w; if (r < 0) { out = k; break; } }
+      if (!out) out = Object.keys(g.outcomes).pop();
+      const payouts = {}; let payout = 0;
+      for (const [b, a] of Object.entries(stakes)) { payouts[b] = Math.round(a * (g.bets[b][out] || 0) * 100) / 100; payout += payouts[b]; }
+      demoBalance = Math.round((demoBalance - spent + payout) * 100) / 100;
+      res({ok: true, outcome: out, multiplier: spent ? payout / spent : 0, payout, bet: spent, balance: demoBalance, payouts});
+    }),
+    go: () => {}
+  };
+  addEventListener('load', () => { const d = document.querySelector('.demo'); if (d) d.textContent = 'Modo demo: fuera del juego se juega con 1000 DC de prueba.'; });
+}
+function showBalance(b) { const e = document.getElementById('bal'); if (e) e.textContent = b.toFixed(2) + ' DC'; }
+function refreshBalance() { dcCasino.balance().then(r => showBalance(r.balance)); }
+const WHY = {cancelled:'Apuesta cancelada.', no_money:'No te alcanza la plata.', house_broke:'La casa no puede pagar ese premio ahora.',
+  bad_amount:'Monto fuera de los límites de la mesa.', site_offline:'El casino está offline.', own_site:'No podés jugar en tu propio casino.',
+  busy:'Respondé primero el cartel del juego.', no_game:'Este juego no está configurado.'};
+function why(e) { return WHY[e && e.error] || 'No se pudo apostar.'; }
+// the game asks for permission once per page: until then one bet at a time
+let allowed = false, asking = false;
+function place(game, bet, amount, button) {
+  if (asking) return Promise.reject({error: 'busy'});
+  if (!allowed) { asking = true; if (button) button.disabled = true; }
+  return dcCasino.bet(game, bet, amount).then(r => { allowed = true; showBalance(r.balance); return r; })
+    .finally(() => { if (asking) { asking = false; if (button) button.disabled = false; } });
+}
+function addHistory(text, won) {
+  const h = document.getElementById('hist'); if (!h) return;
+  const s = document.createElement('span'); s.textContent = text; s.className = won ? 'w' : 'l';
+  h.prepend(s); while (h.children.length > 14) h.lastChild.remove();
+}
+function scale(id, f, min, max) { const a = document.getElementById(id); a.value = Math.max(min, Math.min(max, Math.round(Number(a.value) * f * 100) / 100)); }
+refreshBalance();
+
+
+</script>
+</body></html>

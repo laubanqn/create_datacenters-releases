@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>NEON · Tragamonedas</title>
+<script type="application/dc-casino" id="rules">
+{"slots": {"minBet": 0.1, "maxBet": 20, "outcomes": {"jackpot": 1, "diamantes": 6, "campanas": 20, "cerezas": 60, "dos": 200, "nada": 713}, "bets": {"girar": {"jackpot": 150, "diamantes": 25, "campanas": 8, "cerezas": 4, "dos": 1.4}}}}
+</script>
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:#070b14;color:#e6edf7;font-family:"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+nav{display:flex;align-items:center;gap:6px;padding:10px 16px;background:#0d1424;border-bottom:1px solid #1d2a44;flex-wrap:wrap}
+nav .logo{font-weight:900;letter-spacing:3px;font-size:20px;margin-right:12px;background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;color:transparent;cursor:pointer}
+nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:#9fb3cf;font-weight:600;font-size:14px}
+nav a:hover{background:#16213a;color:#fff} nav a.on{background:#1b2b4b;color:#22d3ee}
+nav .bal{margin-left:auto;background:#111b30;border:1px solid #23365a;padding:7px 12px;border-radius:8px;font-weight:700}
+nav .bal b{color:#facc15}
+.wrap{display:flex;gap:16px;padding:16px;flex-wrap:wrap}
+.panel{width:260px;background:#0f182b;border:1px solid #1d2a44;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.stage{flex:1;min-width:300px;background:radial-gradient(circle at 50% 30%,#121d36,#080d19);border:1px solid #1d2a44;border-radius:14px;padding:16px;position:relative;min-height:420px}
+label{font-size:11px;color:#7d92b3;text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;background:#070b14;color:#fff;border:2px solid #23365a;border-radius:8px;padding:9px;font-size:16px}
+.row{display:flex;gap:6px} .mini{width:52px;background:#1b2b4b;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.go{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05101a;border:0;border-radius:10px;padding:14px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:1px}
+.go:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.msg{min-height:38px;font-size:14px;color:#b9c8de} .win{color:#3ddc97;font-weight:800} .lose{color:#f87171}
+.hist{display:flex;flex-wrap:wrap;gap:4px} .hist span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:6px;background:#1b2b4b}
+.hist .w{background:#14532d;color:#86efac} .hist .l{background:#3b1220;color:#fca5a5}
+.demo{font-size:11px;color:#fbbf24}
+
+.machine{display:flex;justify-content:center;gap:12px;margin-top:50px}
+.reel{width:110px;height:130px;background:#0b1222;border:3px solid #a855f7;border-radius:14px;overflow:hidden;box-shadow:0 0 25px #a855f766 inset}
+.reel div{height:130px;display:flex;align-items:center;justify-content:center;font-size:64px}
+.paytable{margin:30px auto 0;max-width:360px;color:#9fb3cf;font-size:14px}.paytable td{padding:3px 10px}
+</style></head>
+<body>
+<nav><span class="logo" onclick="goTo('lobby')">NEON</span><a href="#" class="" onclick="goTo('plinko');return false">Plinko</a><a href="#" class="" onclick="goTo('ruleta');return false">Ruleta</a><a href="#" class="" onclick="goTo('dados');return false">Dados</a><a href="#" class="" onclick="goTo('limbo');return false">Limbo</a><a href="#" class="on" onclick="goTo('slots');return false">Tragamonedas</a><span class="bal">Billetera: <b id="bal">...</b></span></nav>
+<div class="wrap"><div class="panel">
+<label>Apuesta (DC)</label>
+<div class="row"><input id="amount" type="number" value="1" min="0.1" max="20" step="0.1">
+<button class="mini" onclick="scale('amount',0.5,0.1,20)">½</button><button class="mini" onclick="scale('amount',2,0.1,20)">2×</button></div>
+
+<button class="go" id="go">Girar</button>
+<div class="msg" id="msg"></div>
+<label>Últimos</label><div class="hist" id="hist"></div>
+<div class="demo"></div>
+</div>
+<div class="stage"><div class="machine"><div class="reel" id="r0"></div><div class="reel" id="r1"></div><div class="reel" id="r2"></div></div>
+<table class="paytable"><tr><td>7️⃣7️⃣7️⃣</td><td>150×</td></tr><tr><td>💎💎💎</td><td>25×</td></tr><tr><td>🔔🔔🔔</td><td>8×</td></tr><tr><td>🍒🍒🍒</td><td>4×</td></tr><tr><td>dos iguales</td><td>1.4×</td></tr></table></div></div>
+<script>
+// ---- shared by every page of the casino
+const GAME = 'slots';
+const inGame = typeof window.dcCasino !== 'undefined';
+// the lobby is the main site, each game a subdomain of it: works whatever the casino is called
+const SITE = window.dcSite || '';
+const BASE = GAME === 'lobby' ? SITE : SITE.split('.').slice(1).join('.');
+function goTo(game) {
+  if (!inGame) { alert('Fuera del juego los links no navegan (modo demo).'); return; }
+  dcCasino.go(game === 'lobby' ? BASE : game + '.' + BASE);
+}
+let demoBalance = 1000;
+if (!inGame) {
+  // a normal browser: everything works with a test wallet, drawing locally with the same rules
+  const RULES = JSON.parse(document.getElementById('rules') ? document.getElementById('rules').textContent : '{}');
+  window.dcCasino = {
+    balance: () => Promise.resolve({balance: demoBalance}),
+    bet: (game, bet, amount) => new Promise((res, rej) => {
+      const g = RULES[game], stakes = typeof bet === 'object' ? bet : {[bet]: amount};
+      if (!g || Object.keys(stakes).some(b => !g.bets[b])) return rej({error: 'no_game'});
+      const spent = Object.values(stakes).reduce((a, b) => a + b, 0);
+      if (spent > demoBalance) return rej({error: 'no_money'});
+      let total = 0; for (const w of Object.values(g.outcomes)) total += w;
+      let r = Math.random() * total, out = null;
+      for (const [k, w] of Object.entries(g.outcomes)) { r -= w; if (r < 0) { out = k; break; } }
+      if (!out) out = Object.keys(g.outcomes).pop();
+      const payouts = {}; let payout = 0;
+      for (const [b, a] of Object.entries(stakes)) { payouts[b] = Math.round(a * (g.bets[b][out] || 0) * 100) / 100; payout += payouts[b]; }
+      demoBalance = Math.round((demoBalance - spent + payout) * 100) / 100;
+      res({ok: true, outcome: out, multiplier: spent ? payout / spent : 0, payout, bet: spent, balance: demoBalance, payouts});
+    }),
+    go: () => {}
+  };
+  addEventListener('load', () => { const d = document.querySelector('.demo'); if (d) d.textContent = 'Modo demo: fuera del juego se juega con 1000 DC de prueba.'; });
+}
+function showBalance(b) { const e = document.getElementById('bal'); if (e) e.textContent = b.toFixed(2) + ' DC'; }
+function refreshBalance() { dcCasino.balance().then(r => showBalance(r.balance)); }
+const WHY = {cancelled:'Apuesta cancelada.', no_money:'No te alcanza la plata.', house_broke:'La casa no puede pagar ese premio ahora.',
+  bad_amount:'Monto fuera de los límites de la mesa.', site_offline:'El casino está offline.', own_site:'No podés jugar en tu propio casino.',
+  busy:'Respondé primero el cartel del juego.', no_game:'Este juego no está configurado.'};
+function why(e) { return WHY[e && e.error] || 'No se pudo apostar.'; }
+// the game asks for permission once per page: until then one bet at a time
+let allowed = false, asking = false;
+function place(game, bet, amount, button) {
+  if (asking) return Promise.reject({error: 'busy'});
+  if (!allowed) { asking = true; if (button) button.disabled = true; }
+  return dcCasino.bet(game, bet, amount).then(r => { allowed = true; showBalance(r.balance); return r; })
+    .finally(() => { if (asking) { asking = false; if (button) button.disabled = false; } });
+}
+function addHistory(text, won) {
+  const h = document.getElementById('hist'); if (!h) return;
+  const s = document.createElement('span'); s.textContent = text; s.className = won ? 'w' : 'l';
+  h.prepend(s); while (h.children.length > 14) h.lastChild.remove();
+}
+function scale(id, f, min, max) { const a = document.getElementById(id); a.value = Math.max(min, Math.min(max, Math.round(Number(a.value) * f * 100) / 100)); }
+refreshBalance();
+
+
+const SYM = {jackpot:'7️⃣', diamantes:'💎', campanas:'🔔', cerezas:'🍒'}, ALL = ['7️⃣','💎','🔔','🍒','🍋','⭐'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function faces(outcome) { if (SYM[outcome]) return [SYM[outcome], SYM[outcome], SYM[outcome]];
+  if (outcome === 'dos') { const s = pick(ALL); let o; do o = pick(ALL); while (o === s); return [s, s, o].sort(() => Math.random() - .5); }
+  let f; do f = [pick(ALL), pick(ALL), pick(ALL)]; while (f[0] === f[1] || f[1] === f[2] || f[0] === f[2]); return f; }
+function setReel(i, s) { document.getElementById('r' + i).innerHTML = '<div>' + s + '</div>'; }
+[0,1,2].forEach(i => setReel(i, ALL[i]));
+function spin() { const amount = Number(document.getElementById('amount').value), go = document.getElementById('go');
+  place('slots', 'girar', amount, go).then(r => { const f = faces(r.outcome); let t0 = performance.now();
+    (function tick(now) { const t = now - t0; [0,1,2].forEach(i => setReel(i, t < 600 + i * 350 ? pick(ALL) : f[i]));
+      if (t < 1400) requestAnimationFrame(tick);
+      else { addHistory(r.multiplier + '×', r.payout > r.bet); document.getElementById('msg').innerHTML = r.payout > 0 ? `<span class="win">+${r.payout.toFixed(2)} DC</span>` : '<span class="lose">Nada</span>'; } })(t0);
+  }).catch(e => document.getElementById('msg').textContent = why(e)); }
+document.getElementById('go').onclick = spin;
+addEventListener('keydown', e => { if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); spin(); } });
+
+</script>
+</body></html>

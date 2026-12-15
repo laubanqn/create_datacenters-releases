@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>NEON · Limbo</title>
+<script type="application/dc-casino" id="rules">
+{"limbo": {"minBet": 0.1, "maxBet": 20, "outcomes": {"t0": 340000, "t1": 165000, "t2": 165000, "t3": 132000, "t4": 99000, "t5": 59400, "t6": 19800, "t7": 9900, "t8": 5940, "t9": 2970, "t10": 990}, "bets": {"x1.5": {"t1": 1.5, "t2": 1.5, "t3": 1.5, "t4": 1.5, "t5": 1.5, "t6": 1.5, "t7": 1.5, "t8": 1.5, "t9": 1.5, "t10": 1.5}, "x2": {"t2": 2, "t3": 2, "t4": 2, "t5": 2, "t6": 2, "t7": 2, "t8": 2, "t9": 2, "t10": 2}, "x3": {"t3": 3, "t4": 3, "t5": 3, "t6": 3, "t7": 3, "t8": 3, "t9": 3, "t10": 3}, "x5": {"t4": 5, "t5": 5, "t6": 5, "t7": 5, "t8": 5, "t9": 5, "t10": 5}, "x10": {"t5": 10, "t6": 10, "t7": 10, "t8": 10, "t9": 10, "t10": 10}, "x25": {"t6": 25, "t7": 25, "t8": 25, "t9": 25, "t10": 25}, "x50": {"t7": 50, "t8": 50, "t9": 50, "t10": 50}, "x100": {"t8": 100, "t9": 100, "t10": 100}, "x250": {"t9": 250, "t10": 250}, "x1000": {"t10": 1000}}}}
+</script>
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:#070b14;color:#e6edf7;font-family:"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+nav{display:flex;align-items:center;gap:6px;padding:10px 16px;background:#0d1424;border-bottom:1px solid #1d2a44;flex-wrap:wrap}
+nav .logo{font-weight:900;letter-spacing:3px;font-size:20px;margin-right:12px;background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;color:transparent;cursor:pointer}
+nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:#9fb3cf;font-weight:600;font-size:14px}
+nav a:hover{background:#16213a;color:#fff} nav a.on{background:#1b2b4b;color:#22d3ee}
+nav .bal{margin-left:auto;background:#111b30;border:1px solid #23365a;padding:7px 12px;border-radius:8px;font-weight:700}
+nav .bal b{color:#facc15}
+.wrap{display:flex;gap:16px;padding:16px;flex-wrap:wrap}
+.panel{width:260px;background:#0f182b;border:1px solid #1d2a44;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.stage{flex:1;min-width:300px;background:radial-gradient(circle at 50% 30%,#121d36,#080d19);border:1px solid #1d2a44;border-radius:14px;padding:16px;position:relative;min-height:420px}
+label{font-size:11px;color:#7d92b3;text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;background:#070b14;color:#fff;border:2px solid #23365a;border-radius:8px;padding:9px;font-size:16px}
+.row{display:flex;gap:6px} .mini{width:52px;background:#1b2b4b;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.go{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05101a;border:0;border-radius:10px;padding:14px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:1px}
+.go:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.msg{min-height:38px;font-size:14px;color:#b9c8de} .win{color:#3ddc97;font-weight:800} .lose{color:#f87171}
+.hist{display:flex;flex-wrap:wrap;gap:4px} .hist span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:6px;background:#1b2b4b}
+.hist .w{background:#14532d;color:#86efac} .hist .l{background:#3b1220;color:#fca5a5}
+.demo{font-size:11px;color:#fbbf24}
+.big{text-align:center;font-size:96px;font-weight:900;margin-top:70px;font-variant-numeric:tabular-nums} .targets{display:flex;flex-wrap:wrap;gap:6px}.targets button{flex:1 0 28%;background:#1b2b4b;color:#fff;border:0;border-radius:8px;padding:8px;font-weight:800;cursor:pointer}.targets button.on{background:#a855f7}</style></head>
+<body>
+<nav><span class="logo" onclick="goTo('lobby')">NEON</span><a href="#" class="" onclick="goTo('plinko');return false">Plinko</a><a href="#" class="" onclick="goTo('ruleta');return false">Ruleta</a><a href="#" class="" onclick="goTo('dados');return false">Dados</a><a href="#" class="on" onclick="goTo('limbo');return false">Limbo</a><a href="#" class="" onclick="goTo('slots');return false">Tragamonedas</a><span class="bal">Billetera: <b id="bal">...</b></span></nav>
+<div class="wrap"><div class="panel">
+<label>Apuesta (DC)</label>
+<div class="row"><input id="amount" type="number" value="1" min="0.1" max="20" step="0.1">
+<button class="mini" onclick="scale('amount',0.5,0.1,20)">½</button><button class="mini" onclick="scale('amount',2,0.1,20)">2×</button></div>
+<label>Multiplicador objetivo</label><div class="targets" id="targets"><button data-t="1.5" class="">1.5×</button><button data-t="2" class="on">2×</button><button data-t="3" class="">3×</button><button data-t="5" class="">5×</button><button data-t="10" class="">10×</button><button data-t="25" class="">25×</button><button data-t="50" class="">50×</button><button data-t="100" class="">100×</button><button data-t="250" class="">250×</button><button data-t="1000" class="">1000×</button></div><div id="chancebox" class="msg" style="min-height:0"></div>
+<button class="go" id="go">Apostar</button>
+<div class="msg" id="msg"></div>
+<label>Últimos</label><div class="hist" id="hist"></div>
+<div class="demo"></div>
+</div>
+<div class="stage"><div class="big" id="num">1.00×</div></div></div>
+<script>
+// ---- shared by every page of the casino
+const GAME = 'limbo';
+const inGame = typeof window.dcCasino !== 'undefined';
+// the lobby is the main site, each game a subdomain of it: works whatever the casino is called
+const SITE = window.dcSite || '';
+const BASE = GAME === 'lobby' ? SITE : SITE.split('.').slice(1).join('.');
+function goTo(game) {
+  if (!inGame) { alert('Fuera del juego los links no navegan (modo demo).'); return; }
+  dcCasino.go(game === 'lobby' ? BASE : game + '.' + BASE);
+}
+let demoBalance = 1000;
+if (!inGame) {
+  // a normal browser: everything works with a test wallet, drawing locally with the same rules
+  const RULES = JSON.parse(document.getElementById('rules') ? document.getElementById('rules').textContent : '{}');
+  window.dcCasino = {
+    balance: () => Promise.resolve({balance: demoBalance}),
+    bet: (game, bet, amount) => new Promise((res, rej) => {
+      const g = RULES[game], stakes = typeof bet === 'object' ? bet : {[bet]: amount};
+      if (!g || Object.keys(stakes).some(b => !g.bets[b])) return rej({error: 'no_game'});
+      const spent = Object.values(stakes).reduce((a, b) => a + b, 0);
+      if (spent > demoBalance) return rej({error: 'no_money'});
+      let total = 0; for (const w of Object.values(g.outcomes)) total += w;
+      let r = Math.random() * total, out = null;
+      for (const [k, w] of Object.entries(g.outcomes)) { r -= w; if (r < 0) { out = k; break; } }
+      if (!out) out = Object.keys(g.outcomes).pop();
+      const payouts = {}; let payout = 0;
+      for (const [b, a] of Object.entries(stakes)) { payouts[b] = Math.round(a * (g.bets[b][out] || 0) * 100) / 100; payout += payouts[b]; }
+      demoBalance = Math.round((demoBalance - spent + payout) * 100) / 100;
+      res({ok: true, outcome: out, multiplier: spent ? payout / spent : 0, payout, bet: spent, balance: demoBalance, payouts});
+    }),
+    go: () => {}
+  };
+  addEventListener('load', () => { const d = document.querySelector('.demo'); if (d) d.textContent = 'Modo demo: fuera del juego se juega con 1000 DC de prueba.'; });
+}
+function showBalance(b) { const e = document.getElementById('bal'); if (e) e.textContent = b.toFixed(2) + ' DC'; }
+function refreshBalance() { dcCasino.balance().then(r => showBalance(r.balance)); }
+const WHY = {cancelled:'Apuesta cancelada.', no_money:'No te alcanza la plata.', house_broke:'La casa no puede pagar ese premio ahora.',
+  bad_amount:'Monto fuera de los límites de la mesa.', site_offline:'El casino está offline.', own_site:'No podés jugar en tu propio casino.',
+  busy:'Respondé primero el cartel del juego.', no_game:'Este juego no está configurado.'};
+function why(e) { return WHY[e && e.error] || 'No se pudo apostar.'; }
+// the game asks for permission once per page: until then one bet at a time
+let allowed = false, asking = false;
+function place(game, bet, amount, button) {
+  if (asking) return Promise.reject({error: 'busy'});
+  if (!allowed) { asking = true; if (button) button.disabled = true; }
+  return dcCasino.bet(game, bet, amount).then(r => { allowed = true; showBalance(r.balance); return r; })
+    .finally(() => { if (asking) { asking = false; if (button) button.disabled = false; } });
+}
+function addHistory(text, won) {
+  const h = document.getElementById('hist'); if (!h) return;
+  const s = document.createElement('span'); s.textContent = text; s.className = won ? 'w' : 'l';
+  h.prepend(s); while (h.children.length > 14) h.lastChild.remove();
+}
+function scale(id, f, min, max) { const a = document.getElementById(id); a.value = Math.max(min, Math.min(max, Math.round(Number(a.value) * f * 100) / 100)); }
+refreshBalance();
+
+
+const EDGES = [1.0, 1.5, 2, 3, 5, 10, 25, 50, 100, 250, 1000]; let target = 2;
+function updChance() { document.getElementById('chancebox').textContent = 'Chance de ganar: ' + (99 / target).toFixed(2) + '%'; }
+for (const b of document.querySelectorAll('#targets button')) b.onclick = () => { target = Number(b.dataset.t);
+  document.querySelectorAll('#targets button').forEach(x => x.classList.toggle('on', x === b)); updChance(); };
+function shown(outcome) { const i = Number(outcome.slice(1)), lo = EDGES[i], hi = EDGES[i + 1];
+  if (hi === undefined) return lo * (1 + Math.random() * 2);
+  return Math.max(1, lo + Math.random() * (hi - lo) * 0.999); }
+function play() { const amount = Number(document.getElementById('amount').value);
+  place('limbo', 'x' + target, amount, document.getElementById('go')).then(r => { const v = shown(r.outcome), won = r.payout > 0, el = document.getElementById('num'); let t0 = performance.now();
+    (function tick(now) { const t = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - t, 3); el.textContent = (1 + (v - 1) * e).toFixed(2) + '×';
+      el.style.color = t < 1 ? '#fff' : won ? '#22c55e' : '#ef4444'; if (t < 1) requestAnimationFrame(tick);
+      else { addHistory(v.toFixed(2) + '×', won); document.getElementById('msg').innerHTML = won ? `<span class="win">+${r.payout.toFixed(2)} DC</span>` : '<span class="lose">No llegó</span>'; } })(t0);
+  }).catch(e => document.getElementById('msg').textContent = why(e)); }
+document.getElementById('go').onclick = play; updChance();
+
+</script>
+</body></html>
