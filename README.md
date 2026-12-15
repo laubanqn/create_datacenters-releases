@@ -1,4 +1,4 @@
-# Create: Data Centers 2.1b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.1c (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -88,6 +88,8 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Árbol de investigación** de 41 nodos en 6 ramas (Hardware, Infraestructura, Refrigeración, Operaciones, Economía, Seguridad), dibujado como grafo con líneas de requisitos (arrastrá para moverte). Además de desbloquear piezas, los nodos con esquina dorada dan **bonos permanentes**: más procesamiento, más datos por shard, menos calor y desgaste, minería, puntos de investigación, firewalls, antivirus, menos ataques del rival, más daño y recompensa contra empresas, contratos que pagan más o más contratos a la vez, menos impuesto del mercado, tienda más barata, más pago de publicidad y más sitios. El botón *Bonos* muestra los tuyos; la barra muestra cuánto del árbol investigaste.
 - **App Logros**: 24 logros que pagan DC y puntos de investigación una vez, y un **ranking** de valor de compañía con jugadores y empresas.
 - **Puestos de empresas** en el mundo (raros: más o menos 1 cada 800 chunks, ajustable en Administración): edificios con *servidores corporativos* (y guardias). Romper uno (pico de diamante) daña a esa empresa como un DDoS, cuenta para la recompensa y suelta data shards y datos de investigación.
+- **Cada empresa tiene su estética** para reconocerla de lejos: colores de paredes, franja, ventanas y techo, y un mástil de su color con una luz arriba (Nubeterra blanco y celeste, PixelCorp violeta, DataNorte verde, Quantix negro y cian, Ferrobyte cobre y naranja, Vortex Labs rojo y negro). Los puestos **escalan con el nivel de la empresa** al generarse: chico (nivel 0-3), mediano (4-7, dos filas de servidores, más guardias) o grande (8-10, servidores más altos, obsidiana y tres guardias). Los servidores de empresas grandes resisten más pero sueltan más datos.
+- `/datacenters outpost [empresa]` (OP) construye un puesto donde estás (sirve en mundos planos).
 - **Las empresas crecen**: cada hora sin caer suben de nivel (más defensa y ataques más fuertes, hasta nivel 10); al caer bajan 3.
 - **Monitor**: botón *Racks* en cada data center con temperatura, desgaste, polvo y fallas de cada rack.
 - **Avisos en pantalla**: las alertas aparecen también como notificación (se apagan en `create_datacenters-client.toml`, `alertToasts`).
