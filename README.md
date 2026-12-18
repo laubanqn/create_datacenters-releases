@@ -1,4 +1,4 @@
-# Create: Data Centers 2.2 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.3 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,14 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.3: schematics, inicio suave y comodidades
+
+- **Schematics de Create**: el schematicannon copia los **cables** de cada equipo (movidos y girados con la construcción; el giro se toma de hacia dónde mira el bloque) y el **modo** de los data centers, y **pide el cable** necesario (una vez por cable). Nunca copia dueño ni contraseña: lo reclama quien lo usa primero. Mientras el cañón construye, los cables esperan hasta 10 minutos a que llegue la otra punta. El contenido de los racks no se copia (el cañón coloca bloques, no computadoras).
+- **Inicio suave**: la primera vez que entrás recibís un **libro guía** (7 páginas con lo básico; `/datacenters guide` da otro), **250 DC** y **5 puntos de investigación** (justo para el primer nodo). Cada vez que entrás, el chat te recuerda el **siguiente primer paso**. Todo se ajusta en Administración → Mundo.
+- **Insignias verdes** en el escritorio: nodos que ya podés investigar y contratos que ya podés entregar.
+- **Ubicar** en el Monitor: un rayo de luz sobre el data center o el rack (y a cuántos bloques está).
+- Los bloques bloqueados por investigación dicen en el tooltip qué nodo necesitan.
 
 ## 2.2: optimizaciones y parches
 
