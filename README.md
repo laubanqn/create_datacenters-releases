@@ -1,4 +1,4 @@
-# Create: Data Centers 2.4 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.5 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,13 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.5: apps de otros mods
+
+- **API**: otros mods pueden agregar apps al escritorio de la PC, con su parte de servidor, cobros y pagos en DC e insignias. Guía con un ejemplo completo: [docs/API.md](docs/API.md).
+- Las apps agregadas se apagan en Administración → Apps y se personalizan u ocultan como las demás.
+- **Escritorio con más apps de las que entran**: la rueda del mouse lo desplaza; la lista de Personalizar también.
+- **Parches**: la billetera muestra bien los movimientos de bienvenida, logros, contratos, recompensas, publicidad y antivirus; en pantallas chicas ya no se superponen Personalizar ni el gráfico de la billetera.
 
 ## 2.3: schematics, inicio suave y comodidades
 
