@@ -1,6 +1,6 @@
-# API: apps de otros mods en la PC
+# API: apps y ajustes de otros mods
 
-Desde la 2.5, cualquier mod de NeoForge 1.21.1 puede agregar apps al escritorio de la PC. Una app tiene dos partes:
+Cualquier mod de NeoForge 1.21.1 puede agregar apps al escritorio de la PC (desde la 2.5) y [ajustes a la app de Administración](#5-ajustes) (desde la 2.6; no hace falta tener una app). Una app tiene dos partes:
 
 - **Cliente**: una clase que extiende `AddonApp` y dibuja la ventana.
 - **Servidor** (opcional): un `PcAppHandler` que responde los pedidos de la app, cobra y paga DataCoins.
@@ -26,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'laubanqn:create_datacenters:2.5'
+    compileOnly 'laubanqn:create_datacenters:2.6'
 }
 ```
 
@@ -38,7 +38,7 @@ Para probarlo con `runClient`, poné también los jars de Create y de este mod e
 [[dependencies.cookiemod]]
     modId="create_datacenters"
     type="required"
-    versionRange="[2.5,)"
+    versionRange="[2.6,)"
     ordering="AFTER"
     side="BOTH"
 ```
@@ -68,24 +68,31 @@ Si tu mod también funciona sin Create: Data Centers, usá `type="optional"` y r
 ```java
 public final class CookieServer implements PcAppHandler {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("cookiemod", "cookies");
-    public static final long PRICE = 500; // centavos: 5 DC
+    /** En DC. Se cambia en Administración, pestaña Mods. */
+    public static final PcSetting PRICE = PcSetting.number(ResourceLocation.fromNamespaceAndPath("cookiemod", "price"), 5, 0, 1000, 0.5);
+    public static final PcSetting SELLING = PcSetting.toggle(ResourceLocation.fromNamespaceAndPath("cookiemod", "selling"), true);
 
     public static void register() {
+        PRICE.register();
+        SELLING.register();
         PcApi.registerApp(ID, new CookieServer());
     }
 
     @Override
     public void handle(PcAppRequest request) {
+        long price = Math.round(PRICE.get() * 100); // centavos
         if (request.action().equals("buy")) {
             int count = Math.clamp(request.args().getInt("count"), 1, 64);
-            if (request.charge(PRICE * count, "Cookies x" + count)) {
+            if (!SELLING.isOn()) {
+                request.message(false, "The shop is closed.");
+            } else if (request.charge(price * count, "Cookies x" + count)) {
                 request.player().getInventory().placeItemBackInInventory(new ItemStack(Items.COOKIE, count));
                 request.message(true, "Enjoy your cookies!");
             } else {
                 request.message(false, "You cannot pay for that.");
             }
         }
-        request.reply().putLong("price", PRICE);
+        request.reply().putLong("price", price);
         request.reply().putInt("owned", request.player().getInventory().countItem(Items.COOKIE));
     }
 
@@ -158,6 +165,44 @@ El nombre sale de la traducción `pc_app.<mod>.<app>` (acá, `"pc_app.cookiemod.
 - **Dibujo**: `text`, `clip`, `money`, `screen.button`, `screen.tab`, `screen.clickArea`, `screen.tooltip`, `screen.showToast`. Los botones se declaran en cada cuadro.
 - **Campos de texto**: `editBox(...)` o `nameBox(...)` (autocompleta jugadores) dentro de `initWidgets()`.
 - **Otros eventos**: `tick`, `onClose`, `mouseClicked`, `mouseScrolled`, `mouseDragged`, `mouseReleased`, `keyPressed`, `charTyped`, `renderOverlay`; y `visible()` para no mostrar el ícono.
+
+## 5. Ajustes
+
+Un `PcSetting` es un valor que los operadores cambian dentro del juego: en Administración → **Mods** o con `/datacenters market set cookiemod:price 7.5`. La pestaña aparece cuando algún mod agrega ajustes, y cada mod tiene su botón para volver a los valores por defecto.
+
+| Tipo | |
+|---|---|
+| `PcSetting.number(id, defecto, mín, máx, paso)` | número con decimales |
+| `PcSetting.integer(id, defecto, mín, máx, paso)` | número entero |
+| `PcSetting.toggle(id, defecto)` | sí o no |
+
+Registralo con `.register()` mientras carga el mod y leelo con `get()`, `getInt()` o `isOn()`. El valor siempre llega dentro de los límites.
+
+Textos (todos opcionales):
+
+```json
+{
+  "pc_settings.cookiemod": "Cookie Mod",
+  "pc_setting.cookiemod.price": "Precio de la galletita",
+  "pc_setting.cookiemod.price.desc": "En DC, por unidad"
+}
+```
+
+Antes de registrarlo se le puede agregar:
+
+- `.onChange(s -> ...)`: avisa cuando el valor cambia.
+- `.storedIn(leer, guardar)`: usa la configuración de tu mod en vez de la nuestra. Por ejemplo, con un `ModConfigSpec.IntValue`:
+
+```java
+PcSetting.integer(ID_LIMITE, 10, 1, 64, 1)
+        .storedIn(() -> MyConfig.LIMIT.get(), v -> {
+            MyConfig.LIMIT.set((int) v);
+            MyConfig.LIMIT.save();
+        })
+        .register();
+```
+
+Sin `storedIn`, los valores se guardan en `config/create_datacenters/addons.json` del servidor. **Son del servidor**: en un cliente conectado, `get()` no da el valor del servidor. Si tu app lo necesita, mandalo en la respuesta, como el precio del ejemplo.
 
 ## Límites
 
