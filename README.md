@@ -1,4 +1,4 @@
-# Create: Data Centers 2.6 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.7 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -12,7 +12,6 @@
 
 Sin los opcionales el mod funciona igual: esas funciones muestran un aviso o un recuadro en su lugar.
 Para compilar no hace falta bajarlos: Gradle descarga Create, NeoForge y las APIs (ver `build.gradle`).
-
 
 ## Cómo se juega
 1. **Mesa de ensamblaje**: poné una *Computadora* y colocale **placa madre, CPU, RAM, almacenamiento y fuente** (GPU opcional). La CPU tiene que entrar en el **socket** de la placa (S1/S2/S3), la RAM ser de su generación (DDR1-4) y la fuente cubrir el consumo. Hay CPUs de **alta frecuencia** (pocos hilos) y de **muchos hilos** (más lentas), y piezas tier 4 que necesitan **refrigeración por agua**.
@@ -83,6 +82,11 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
 
+## 2.7: marcadores
+
+- **Marcadores** en los dos navegadores de la PC (el de sitios `.dc` y el de internet): la estrella **☆** o **Ctrl+D** guarda o quita la página que estás viendo; el botón **≡** abre la lista para entrar, cambiar el nombre o borrar.
+- Se guardan en tu computadora (`config/create_datacenters/bookmarks.json`, hasta 100 por lista): los de internet son los mismos en todos lados y los de sitios `.dc` son propios de cada mundo o servidor.
+
 ## 2.6: ajustes de otros mods
 
 - **API**: otros mods pueden agregar sus ajustes (números y sí/no) a la app de Administración, en la pestaña **Mods**, que aparece cuando hay alguno. Cada mod tiene su botón de valores por defecto. También se cambian con `/datacenters market set mod:ajuste valor`. Guía: [docs/API.md](docs/API.md#5-ajustes).
@@ -108,6 +112,12 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Cliente**: los chats (Messenger, Diddycord, Alertas) arman sus líneas cuando llegan mensajes, no en cada cuadro.
 - **Parches**: el mercado vuelve a mostrar primero las publicaciones más nuevas; NetStorm sugiere los nombres de las empresas; los tests de procesamiento ya no se pisan entre sí.
 
+## Descargas
+
+El `.jar` está en [Releases](../../releases). Copialo en la carpeta `mods` junto con Create.
+
+Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_ejemplo.html](docs/casino_ejemplo.html) y el casino NEON completo en [docs/casino](docs/casino) (`lobby.html` en el dominio principal y cada juego en su subdominio).
+
 ## 2.1: investigación, logros y puestos
 
 - **Árbol de investigación** de 41 nodos en 6 ramas (Hardware, Infraestructura, Refrigeración, Operaciones, Economía, Seguridad), dibujado como grafo con líneas de requisitos (arrastrá para moverte). Además de desbloquear piezas, los nodos con esquina dorada dan **bonos permanentes**: más procesamiento, más datos por shard, menos calor y desgaste, minería, puntos de investigación, firewalls, antivirus, menos ataques del rival, más daño y recompensa contra empresas, contratos que pagan más o más contratos a la vez, menos impuesto del mercado, tienda más barata, más pago de publicidad y más sitios. El botón *Bonos* muestra los tuyos; la barra muestra cuánto del árbol investigaste.
@@ -123,9 +133,3 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Estabilidad**: cada sistema del servidor corre aislado: un error se anota en el log en vez de cerrar el mundo.
 
 **Cambio desde 1.0**: los racks ya no aceptan FE ni cables en conectores; hay que enchufar cada servidor a una PDU y a un switch o al controlador.
-
-## Descargas
-
-El `.jar` está en [Releases](../../releases). Copialo en la carpeta `mods` junto con Create.
-
-Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_ejemplo.html](docs/casino_ejemplo.html) y el casino NEON completo en [docs/casino](docs/casino) (`lobby.html` en el dominio principal y cada juego en su subdominio).
