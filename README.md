@@ -1,4 +1,4 @@
-# Create: Data Centers 2.3 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.4 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -49,7 +49,7 @@ Con la mano vacía, clic en un puerto muestra su número y tipo. Con las gafas d
 - **Amenazas**: los racks juntan polvo al trabajar (más calor y desgaste; se limpian con un pincel, un *Filtro de aire* a 4 bloques lo frena). Los servidores gastados pueden perder datos guardados del controlador (una *Unidad de respaldo* pegada al controlador lo evita). Ataques DDoS: un libro en cofres de ciudades antiguas, fortalezas, mansiones, minas y mazmorras lleva al sitio oculto `netstorm.dc`, donde se descarga la app NetStorm; el atacante paga con su procesamiento y la víctima pierde ese procesamiento (sus servicios se pausan). Cada *Firewall* cargado absorbe parte y muestra quién ataca. Todo se ajusta en Administración → Amenazas.
 - **IAs rebeldes y antivirus**: a veces una IA rebelde entra sola a la red de un jugador (o al hacer clic en una publicidad) y se come una parte creciente de su procesamiento. El antivirus *Aegis* se descarga de `aegis.dc` (listado en el navegador), cuesta DataCoins por día, frena la mayoría de las infecciones y elimina las que haya.
 - **Spam de IA rebelde**: una cuenta infectada manda spam con una imagen al azar a los canales de texto de sus comunidades de Diddycord. Las imágenes son links que cargan los administradores en Administración → Amenazas. Diddycord y Messenger muestran las imágenes de los links (.png, .jpg, .gif, .webp).
-- **Publicidad**: en el editor de sitios se activa la publicidad; el sistema le paga al dueño por cada visitante por día. Los anuncios se pueden clickear y son, obviamente, virus.
+- **Publicidad**: en el editor de sitios se activa la publicidad; el sistema le paga al dueño por cada visitante por día. Los anuncios se pueden clickear y son, obviamente, virus. Podés elegir dónde van: el elemento **Espacio publicitario** del editor visual (o `<div data-dc-ad style="width:300px;height:250px"></div>` en un sitio HTML) se rellena con una imagen de `config/create_datacenters/ads` o de las que comparte el host, y reemplaza al cartel de arriba.
 - **Energía FE**: el conector de energía funciona con cualquier bloque FE (Forge Energy) de otros mods. En modo AUTO, las baterías y acumuladores (por ejemplo los de Create Crafts & Additions) se cargan con lo que sobra y se descargan cuando falta. **Cable de Xtreme Voltage**: 524.288 FE/t, hasta 48 bloques; se investiga después de Alta tensión.
 - **Calor**: todo genera la mitad de calor por defecto (Administración → Valor de datos → Multiplicador de calor).
 - **Teclado en páginas HTML**: las páginas y juegos HTML detectan el teclado con sus nombres de tecla reales (`e.key`, `e.code`, `e.keyCode`); al abrir una página HTML ya recibe las teclas.
