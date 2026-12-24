@@ -1,4 +1,4 @@
-# Create: Data Centers 2.9 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.12 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,28 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.12: medidores para alquilar
+- **Tres medidores**: de **estrés** (SU), de **líquidos** (mB) y de **energía** (FE). Van en el medio de la línea: entra por atrás y sale por el frente (donde apunta la flecha). Con las gafas de Create o clic derecho con la mano vacía se ve cuánto pasa.
+  - El de estrés suma los SU de todo lo que gira después de él; se factura en SU usados durante un día entero de Minecraft.
+  - El de líquidos pasa solo a un tanque o máquina pegados al frente; un caño de Create después del medidor necesita su propia bomba.
+- **Protección**: solo lo rompe quien lo puso. Aguanta explosiones, pistones y máquinas de Create (en creativo tampoco lo rompe otro jugador).
+- **Avisos al dueño** (en pantalla y en *Alertas* del Messenger, aunque esté desconectado): se queda sin suministro o se sobrecarga la red, alguien intenta romperlo, alguien conecta algo antes del medidor, o hay ejes, caños o cables que lo saltean. Los cables de otros mods se reconocen por su nombre: alguno puede no detectarse.
+- **App Medidores**: lectura actual, total y los últimos 7 días; precio por uso (cada 1000 SU por día, 1000 mB o 1M FE), cargo fijo por día y máximo de uso; cortar el suministro, echar al inquilino, pagar o darse de baja.
+- **Alquiler**: un medidor *En alquiler* solo deja pasar mientras lo alquila alguien. Se cobra cada día de Minecraft; si al inquilino no le alcanza, se corta y se avisa a los dos. Las condiciones no cambian mientras está alquilado. Para darse de baja se paga lo usado.
+- **Páginas web**: el editor tiene la carta **Medidor en alquiler**, con el precio al día y un botón para alquilarlo ahí mismo. También sirven los links `meter:número` (botón *Copiar link* de la app) en botones, páginas de texto y HTML (`<a href="meter:3">`). Siempre se muestran las condiciones antes de confirmar.
+- Arreglado: las cartas de hosting y de procesamiento no abrían su app desde el navegador.
+
+## 2.11: Navidad
+
+- **Del 24 al 31 de diciembre** (según la fecha de cada computadora) la PC y las páginas web se ponen navideñas solas, y el 1 de enero vuelven a como estaban.
+  - En el escritorio: noche nevada con árbol, regalos y muñeco de nieve, luces y nieve que cae. Si elegiste una foto de fondo, la foto queda y se le suman las luces y la nieve. Ventanas y botones pasan a rojo y verde.
+  - En los dos navegadores: una tira de luces arriba y nieve sobre la página, sin tapar los clics. Las páginas de texto cambian además de colores.
+- Se puede apagar en Personalizar (el botón sólo aparece en esos días).
+
+## 2.10: eventos para otros mods
+
+- `PcDebtEvent` y `PcPurchaseEvent`: avisan de deudas sin pagar y de compras en la tienda (ver [docs/API.md](docs/API.md)).
 
 ## 2.9: watch list en Administración
 

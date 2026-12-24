@@ -227,7 +227,12 @@ Desde la 2.8, en `NeoForge.EVENT_BUS`:
 - `PcBrowseEvent` (servidor): un jugador abre una dirección `.dc` en el navegador de la PC, exista o no el sitio. Tiene `getEntity()` (`ServerPlayer`), `getPc()` y `getDomain()`.
 - `PcSearchEvent` (solo cliente): el jugador busca algo en un navegador de la PC, también en el de internet. Tiene `getPc()` y `getText()`. El mod no manda ese texto al servidor.
 
-El addon de raids (carpeta `raids/`) usa los dos.
+Desde la 2.10, en el servidor:
+
+- `PcDebtEvent`: un jugador no pudo pagar todo un préstamo o un bono al vencer (puede no estar conectado). Tiene `getServer()`, `getDebtor()`, `getKind()` (`LOAN` o `BOND`), `getId()` y `getOwed()` (centavos que faltan). Por un préstamo se repite cada día de Minecraft hasta que se paga; por un bono sale una vez.
+- `PcPurchaseEvent`: un jugador compró en la tienda de la PC. Tiene `getEntity()`, `getItem()`, `getCount()`, `getTotal()` y `addCashback(centavos)`, que le devuelve parte de lo pagado (nunca más que el total).
+
+El addon de raids (carpeta `raids/`) usa los cuatro.
 
 ## Límites
 
