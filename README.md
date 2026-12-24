@@ -1,4 +1,4 @@
-# Create: Data Centers 2.12 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.12b (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -90,6 +90,7 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Protección**: solo lo rompe quien lo puso. Aguanta explosiones, pistones y máquinas de Create (en creativo tampoco lo rompe otro jugador).
 - **Avisos al dueño** (en pantalla y en *Alertas* del Messenger, aunque esté desconectado): se queda sin suministro o se sobrecarga la red, alguien intenta romperlo, alguien conecta algo antes del medidor, o hay ejes, caños o cables que lo saltean. Los cables de otros mods se reconocen por su nombre: alguno puede no detectarse.
 - **App Medidores**: lectura actual, total y los últimos 7 días; precio por uso (cada 1000 SU por día, 1000 mB o 1M FE), cargo fijo por día y máximo de uso; cortar el suministro, echar al inquilino, pagar o darse de baja.
+- **Máximo de uso** (2.12b: también sin inquilino; 0 = sin límite): en líquidos y energía deja pasar hasta ese máximo por tick. La rotación no se puede dejar pasar a medias: si lo que está después pide más SU que el máximo, corta 30 segundos y vuelve a probar.
 - **Alquiler**: un medidor *En alquiler* solo deja pasar mientras lo alquila alguien. Se cobra cada día de Minecraft; si al inquilino no le alcanza, se corta y se avisa a los dos. Las condiciones no cambian mientras está alquilado. Para darse de baja se paga lo usado.
 - **Páginas web**: el editor tiene la carta **Medidor en alquiler**, con el precio al día y un botón para alquilarlo ahí mismo. También sirven los links `meter:número` (botón *Copiar link* de la app) en botones, páginas de texto y HTML (`<a href="meter:3">`). Siempre se muestran las condiciones antes de confirmar.
 - Arreglado: las cartas de hosting y de procesamiento no abrían su app desde el navegador.
