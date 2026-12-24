@@ -204,6 +204,15 @@ PcSetting.integer(ID_LIMITE, 10, 1, 64, 1)
 
 Sin `storedIn`, los valores se guardan en `config/create_datacenters/addons.json` del servidor. **Son del servidor**: en un cliente conectado, `get()` no da el valor del servidor. Si tu app lo necesita, mandalo en la respuesta, como el precio del ejemplo.
 
+## 6. Eventos
+
+Desde la 2.8, en `NeoForge.EVENT_BUS`:
+
+- `PcBrowseEvent` (servidor): un jugador abre una dirección `.dc` en el navegador de la PC, exista o no el sitio. Tiene `getEntity()` (`ServerPlayer`), `getPc()` y `getDomain()`.
+- `PcSearchEvent` (solo cliente): el jugador busca algo en un navegador de la PC, también en el de internet. Tiene `getPc()` y `getText()`. El mod no manda ese texto al servidor.
+
+El addon de raids (carpeta `raids/`) usa los dos.
+
 ## Límites
 
 - Id de la app (`mod:app`): 40 caracteres. Acción: minúsculas, números y `_`, hasta 23.

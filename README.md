@@ -1,4 +1,4 @@
-# Create: Data Centers 2.7 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.8 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -12,6 +12,7 @@
 
 Sin los opcionales el mod funciona igual: esas funciones muestran un aviso o un recuadro en su lugar.
 Para compilar no hace falta bajarlos: Gradle descarga Create, NeoForge y las APIs (ver `build.gradle`).
+
 
 ## Cómo se juega
 1. **Mesa de ensamblaje**: poné una *Computadora* y colocale **placa madre, CPU, RAM, almacenamiento y fuente** (GPU opcional). La CPU tiene que entrar en el **socket** de la placa (S1/S2/S3), la RAM ser de su generación (DDR1-4) y la fuente cubrir el consumo. Hay CPUs de **alta frecuencia** (pocos hilos) y de **muchos hilos** (más lentas), y piezas tier 4 que necesitan **refrigeración por agua**.
@@ -82,6 +83,30 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
 
+## 2.8: raids (addon aparte, con TACZ)
+
+El addon **Create: Data Centers - Raids** es otro `.jar` (`dc_raids`). Necesita este mod 2.8+ y [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) 1.1.8+ (probado con 1.2.0-hotfix2). Va en el servidor y en todos los clientes.
+
+**Cómo te raidean**
+
+- **Watch list**: buscar una palabra vigilada en un navegador de la PC suma 10% a tu nivel, y ese nivel es la probabilidad de que venga una raid en ese momento. La lista se ve en la app *Watch list*, crece sola con el tiempo y los jugadores pueden agregar palabras. El nivel baja de a poco. La búsqueda se compara en tu computadora: al servidor solo le llega la palabra vigilada.
+- **Links trampa**: en la pestaña *Contratos* contratás un bando y elegís una dirección `.dc`; al primero que la abra en la PC lo raidean en el acto. Un contrato por jugador, un solo uso, con recontratación automática opcional.
+- **Empresa rival**: si tenés un data center andando y estás cerca de tu PC, tu rival a veces manda mercenarios.
+
+**La raid** llega a tu PC, en oleadas y con barra de jefe. Solo lastiman a los jugadores: no rompen bloques ni máquinas. Si te matan, se llevan los data shards que tengas encima y se van. Si ganás, los DataCoins se reparten según el daño de cada uno.
+
+| Bando | Dificultad | Recompensa |
+|---|---|---|
+| Reddit | 12 de vida, armas de hasta 9 mm, mala puntería, 2 oleadas | Fedora de redditor |
+| Cartel | 30 de vida, cualquier arma, 3 oleadas | Chaleco antibalas: más armadura que el diamante y frena el 30% de balas y proyectiles, pero se gasta rápido |
+| SWAT | Armadura como la de cuero, mejores armas, 3 oleadas | Un arma y McDonald's |
+| Mercado Libre | 30 de vida, armadura como la de hierro, médicos que curan, 4 oleadas | Tarjeta de Mercado Pago |
+| Empresa rival | Crece con el nivel de la empresa | Data shards |
+
+Todo se ajusta en Administración > *Mods* (daño, cantidad, precios, recompensas, frecuencia, activar o no). Comandos (OP): `/dcraids start <bando> [jugador]`, `/dcraids stop`, `/dcraids level <jugador> <porcentaje>`. No hay raids en pacífico ni en el Nether. Las skins se pueden cambiar con un resource pack (`assets/dc_raids/textures/entity`).
+
+Para otros mods: dos eventos nuevos, `PcBrowseEvent` y `PcSearchEvent` (ver [docs/API.md](docs/API.md)).
+
 ## 2.7: marcadores
 
 - **Marcadores** en los dos navegadores de la PC (el de sitios `.dc` y el de internet): la estrella **☆** o **Ctrl+D** guarda o quita la página que estás viendo; el botón **≡** abre la lista para entrar, cambiar el nombre o borrar.
@@ -114,7 +139,7 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 
 ## Descargas
 
-El `.jar` está en [Releases](../../releases). Copialo en la carpeta `mods` junto con Create.
+El `.jar` está en [Releases](../../releases). Copialo en la carpeta `mods` junto con Create. Para las raids agregá también `dc_raids` y TACZ.
 
 Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_ejemplo.html](docs/casino_ejemplo.html) y el casino NEON completo en [docs/casino](docs/casino) (`lobby.html` en el dominio principal y cada juego en su subdominio).
 
@@ -133,3 +158,4 @@ Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_eje
 - **Estabilidad**: cada sistema del servidor corre aislado: un error se anota en el log en vez de cerrar el mundo.
 
 **Cambio desde 1.0**: los racks ya no aceptan FE ni cables en conectores; hay que enchufar cada servidor a una PDU y a un switch o al controlador.
+
