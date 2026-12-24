@@ -1,4 +1,4 @@
-# Create: Data Centers 2.8 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.9 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -83,9 +83,15 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
 
+## 2.9: watch list en Administración
+
+- En Administración > *Mods* > *Palabras vigiladas*, los operadores agregan, cambian y quitan cualquier palabra de la watch list, o vuelven a la lista original. Las palabras quitadas no vuelven solas.
+- Los otros mods también pueden agregar listas de textos a esa pestaña, con `PcList` (ver [docs/API.md](docs/API.md)).
+- Raids 1.1: los de Mercado Libre van de amarillo.
+
 ## 2.8: raids (addon aparte, con TACZ)
 
-El addon **Create: Data Centers - Raids** es otro `.jar` (`dc_raids`). Necesita este mod 2.8+ y [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) 1.1.8+ (probado con 1.2.0-hotfix2). Va en el servidor y en todos los clientes.
+El addon **Create: Data Centers - Raids** es otro `.jar` (`dc_raids`). La versión 1.1 necesita este mod 2.9+ y [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) 1.1.8+ (probado con 1.2.0-hotfix2). Va en el servidor y en todos los clientes.
 
 **Cómo te raidean**
 

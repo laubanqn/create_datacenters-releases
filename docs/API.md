@@ -204,6 +204,22 @@ PcSetting.integer(ID_LIMITE, 10, 1, 64, 1)
 
 Sin `storedIn`, los valores se guardan en `config/create_datacenters/addons.json` del servidor. **Son del servidor**: en un cliente conectado, `get()` no da el valor del servidor. Si tu app lo necesita, mandalo en la respuesta, como el precio del ejemplo.
 
+### Listas
+
+Desde la 2.9, un `PcList` agrega una lista de textos que los operadores editan en la misma pestaña (agregar, cambiar, quitar y volver a la original). Tu mod guarda la lista y decide qué acepta:
+
+```java
+PcList.register(ResourceLocation.fromNamespaceAndPath("cookiemod", "flavors"), 40, new PcList.Source() {
+    public List<PcList.Entry> entries(MinecraftServer server) { ... } // texto y una nota a la derecha (puede ser "")
+    public void add(PcAppRequest request, String text) { ... }
+    public void remove(PcAppRequest request, String text) { ... }
+    public void edit(PcAppRequest request, String text, String newText) { ... }
+    public void reset(PcAppRequest request) { ... }
+});
+```
+
+El 40 es el largo máximo de cada texto. Todo corre en el hilo del servidor y solo para operadores. Contá qué pasó con `request.message(ok, texto)`. El nombre y la descripción se traducen igual que los de un ajuste (`pc_setting.cookiemod.flavors`).
+
 ## 6. Eventos
 
 Desde la 2.8, en `NeoForge.EVENT_BUS`:
