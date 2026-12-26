@@ -1,4 +1,4 @@
-# Create: Data Centers 2.15 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.16 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,20 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.16: puestos enemigos, reputación y aliados
+
+- **Las empresas crecen y se nota**: de nivel 0 a 10 cambian el tamaño de sus puestos (5 tamaños), lo que aguantan sus servidores y defensas, su capital, sus ataques y el botín.
+- **Tiempo de gracia**: con cada jugador las empresas arrancan al 20% de su poder y llegan al 100% después de 4 horas jugadas; en la primera hora no te ataca ningún rival. Se ajusta en Administración.
+- **Puestos nuevos**: patio con cerca y portón, torres de humo, radar que gira, sirena, holograma del logo y un techo distinto por empresa (nube, monstruo de píxeles, invernadero, torre espiral, chimeneas, vórtice). Desde nivel 4 pueden tener una bóveda subterránea. El **núcleo corporativo** queda protegido hasta que rompas todos los servidores: romperlo es un golpe grande a la empresa y deja el puesto tomado.
+- **Guardias**: ya no son vindicadores, son guardias humanos con el uniforme de la empresa, que se reponen de a poco. Si te conocen (20 de reputación o más) te dejan pasar mientras no rompas nada ni los ataques.
+- **Reputación** de -100 a 100 con cada empresa, en 6 escalones: enemigo, hostil, neutral, conocido, socio y de confianza. Cada empresa tiene una amiga y una enemiga que también reaccionan a lo que hacés. De a poco se olvida. Además hay una **fama** general que no se pierde y mejora los contratos.
+- **Rivales**: te toca la que peor te ve, y ataca más seguido cuanto más te odia. Podés comprarle una **tregua** o mejorar la relación con **regalos**.
+- **Aliados**: desde 80 de reputación podés aliarte con una empresa. Paga 20% más, te manda plata cada hora y frena parte de los ataques. Romper la alianza cuesta 40 de reputación.
+- **App Contratos**: *Empresas* rediseñada con barras animadas y botones de regalo, tregua y alianza, y pestaña *Reputación* con la fama y el historial.
+- Las luces de los servidores corporativos y el fuego del firewall ahora se mueven.
+- Comandos (OP): `/datacenters company <empresa> level <0-10>` y `/datacenters company <empresa> reputation <jugador> <valor>`.
+- Los puestos nuevos aparecen en chunks nuevos o con `/datacenters outpost`. Los viejos conservan su edificio, con los guardias nuevos.
 
 ## 2.15: páginas que hacen cosas en el mundo
 
@@ -216,7 +230,7 @@ Ejemplos de casinos HTML: [docs/plinko.html](docs/plinko.html), [docs/casino_eje
 - **Árbol de investigación** de 41 nodos en 6 ramas (Hardware, Infraestructura, Refrigeración, Operaciones, Economía, Seguridad), dibujado como grafo con líneas de requisitos (arrastrá para moverte). Además de desbloquear piezas, los nodos con esquina dorada dan **bonos permanentes**: más procesamiento, más datos por shard, menos calor y desgaste, minería, puntos de investigación, firewalls, antivirus, menos ataques del rival, más daño y recompensa contra empresas, contratos que pagan más o más contratos a la vez, menos impuesto del mercado, tienda más barata, más pago de publicidad y más sitios. El botón *Bonos* muestra los tuyos; la barra muestra cuánto del árbol investigaste.
 - **App Logros**: 24 logros que pagan DC y puntos de investigación una vez, y un **ranking** de valor de compañía con jugadores y empresas.
 - **Puestos de empresas** en el mundo (raros: más o menos 1 cada 800 chunks, ajustable en Administración): edificios con *servidores corporativos* (y guardias). Romper uno (pico de diamante) daña a esa empresa como un DDoS, cuenta para la recompensa y suelta data shards y datos de investigación.
-- **Cada empresa tiene su estética** para reconocerla de lejos: colores de paredes, franja, ventanas y techo, y un mástil de su color con una luz arriba (Nubeterra blanco y celeste, PixelCorp violeta, DataNorte verde, Quantix negro y cian, Ferrobyte cobre y naranja, Vortex Labs rojo y negro). Los puestos **escalan con el nivel de la empresa** al generarse: chico (nivel 0-3), mediano (4-7, dos filas de servidores, más guardias) o grande (8-10, servidores más altos, obsidiana y tres guardias). Los servidores de empresas grandes resisten más pero sueltan más datos.
+- **Cada empresa tiene su estética** para reconocerla de lejos: colores de paredes, franja, ventanas y techo, y un techo propio (Nubeterra blanco y celeste, PixelCorp violeta, DataNorte verde, Quantix negro y cian, Ferrobyte cobre y naranja, Vortex Labs rojo y negro). Los puestos **escalan con el nivel de la empresa** al generarse, en 5 tamaños (ver 2.16).
 - **Logos**: cada empresa tiene su logo (Nubeterra una nube, PixelCorp una P de píxeles, DataNorte una flecha al norte, Quantix una Q, Ferrobyte un engranaje, Vortex Labs un espiral). Está en las cuatro paredes de sus puestos (arriba de la puerta) y en las apps de Contratos, Logros y Administración. Los bloques de logo se pueden juntar y poner como decoración.
 - `/datacenters outpost [empresa]` (OP) construye un puesto donde estás (sirve en mundos planos).
 - **Las empresas crecen**: cada hora sin caer suben de nivel (más defensa y ataques más fuertes, hasta nivel 10); al caer bajan 3.
