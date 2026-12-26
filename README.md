@@ -1,4 +1,4 @@
-# Create: Data Centers 2.14 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.15 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,29 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.15: páginas que hacen cosas en el mundo
+
+- **Acción del host**: botones de una página web que hacen algo en el juego. Solo funcionan si el **dueño de la página es el host** (quien abrió el mundo; en un server dedicado, un operador). Si no lo es, no pasa nada ni se cobra.
+- **Qué pueden hacer**: hacer aparecer mobs, dar ítems, efectos o experiencia, curar, tirar un rayo (no quema nada), mostrar un mensaje, cambiar la hora o el clima y sacar los mobs que hizo aparecer el sitio. Le pasa a quien toca el botón, al host o a todos.
+- **Límites de cada botón**: precio en DC (lo cobra el dueño; la primera vez se pide confirmación), espera entre usos, usos por jugador, máximo de mobs vivos a la vez, radio y segundos hasta que se van. Un mob domesticado se queda.
+- **Editor web**: elemento *Acción del host* (el huevo de zombi), con las pestañas *Qué hace* y *Límites*. En la búsqueda también sirve un id completo, por ejemplo `minecraft:diamond_sword[damage=5]`.
+- **HTML**: el botón *Agregar funciones de host* pone un ejemplo. Las acciones van en un bloque y se usan con `dcHost.run("nombre")`:
+
+```html
+<script type="application/dc-host">
+{"actions": {
+  "zombies": {"do": "mob", "id": "minecraft:zombie", "count": 3, "limit": 10, "life": 300, "price": 5, "cooldown": 30},
+  "regalo":  {"do": "item", "id": "minecraft:diamond", "uses": 1},
+  "rapido":  {"do": "effect", "id": "minecraft:speed", "count": 30, "level": 2, "to": "all"}
+}}
+</script>
+<button onclick="dcHost.run('zombies')">Zombies</button>
+```
+
+  - `do`: `mob`, `item`, `effect` (`count` en segundos), `xp` (niveles), `heal`, `lightning`, `message` (`text`, con `{player}`), `time` (`id`: `day`, `noon`, `night`, `midnight`), `weather` (`clear`, `rain`, `thunder`), `clear`. `to`: `visitor`, `host`, `all`. Para mobs, además, `limit`, `life` y `radius`.
+  - `dcHost.run(nombre, {quiet: true})` no muestra el aviso del juego; devuelve una promesa con `{ok, done, balance}` o falla con `{error}` (`cooldown`, `limit`, `uses`, `no_money`, `not_host`...). `dcHost.status()` dice cuántos mobs hay vivos, la espera y los usos que quedan. `dcHost.available` dice si el dueño es el host.
+- **Administración → Servicios**: apagar estas funciones, máximo de mobs de páginas vivos en total (50) y de ítems por uso (640).
 
 ## 2.14: reparación automática
 - **Estación de mantenimiento** (bloque nuevo): arregla sola los servidores del data center. Va **pegada al controlador**, o en cualquier parte de la red con un *Conector de red* encima.
