@@ -1,4 +1,4 @@
-# Create: Data Centers 2.17b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.18 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,20 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.18: animaciones, detalles y cables mucho más livianos
+**Rendimiento** (medido con spark, sala de 40 racks, 320 servidores y 360 cables, sin mods de rendimiento): de **63 a 388 FPS**.
+- Los cables se recalculaban enteros en cada cuadro. Ahora son parte de los chunks, como cualquier bloque, y solo se rehacen cuando cambian. Anda con Sodium.
+- Los racks ya no mandan todos sus datos a los jugadores en el mismo tick.
+
+**Animaciones y detalles**
+- Por los cables de red de un data center que trabaja viajan luces hacia el controlador (se apagan con `cableLights` en `create_datacenters-client.toml`).
+- Switches y routers tienen luces en cada puerto conectado, que titilan cuando pasan datos; el router late y parpadean sus antenas.
+- Se mueven la pantalla del controlador, el CDU, el disco de backup, el gateway, el módem, las agujas de los medidores, el intercambiador de hielo y la lente del holograma.
+- Los ventiladores arrancan y frenan de a poco.
+- Humo en los servidores rotos y en racks y controladores muy calientes, chispas en los transformadores con carga, copos en el intercambiador de hielo, vapor en el agua caliente y polvo que entra al filtro de aire.
+- La PC abre las ventanas con un fundido y los íconos crecen al pasar el mouse.
+- Los cables que tocaban el piso ya no se ven negros.
 
 ## 2.17b: las paredes de las empresas ya no son una mina
 
