@@ -1,4 +1,4 @@
-# Create: Data Centers 2.16 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.17 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,32 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.17: una pecera con microtransacciones, tiendas en páginas HTML, balance y fragmentos que se compactan
+
+- **Juego de la pecera** (Editor HTML → *Juego de la pecera*, poné el dominio y guardá; necesita MCEF): dales de comer a los peces, juntá monedas y peleá con aliens. Todo en pixel art, con 17 peces y 15 mascotas de común a mítico (cuanto más raros, más detalle). Los peces **se mueren para siempre** si pasan hambre o los hiere un alien y no comen en unos segundos; con la tienda abierta o sin nadie jugando no se muere ninguno, y quien se queda sin peces recibe un guppy gratis.
+- Lo que se compra se paga en **DataCoins del juego** y lo cobra el dueño de la página: gemas, cajas con chances a la vista y premio asegurado, rebajas por hora, VIP, pase de 14 premios, ruleta gratis cada 4 horas, seguros de vida y un ranking de gastadores. El juego siempre pide confirmación antes de cobrar DataCoins.
+- **Intercambio de peces**: visitá una pecera y tocá *Cambiar*. Lo ofrecido queda guardado hasta que el otro acepte; si dice que no o pasan 3 días, vuelve.
+- **Los precios siguen la inflación** (`"inflation": true`) y la página muestra cuánto subieron.
+- **Hacé tu propia página**: el bloque `<script type="application/dc-shop">` declara lo que se vende y el servidor hace las cuentas. El botón *Agregar tienda* del Editor HTML pone un ejemplo.
+  ```html
+  <script type="application/dc-shop">
+  {"inflation": true,
+   "items": {"gema": {"name": "Gema"}, "pack": {"name": "100 gemas", "price": 10, "gives": {"gema": 100}},
+             "gato": {"name": "Gato", "cost": {"gema": 50}, "max": 3}},
+   "boxes": {"caja": {"name": "Caja", "price": 5, "repeat": {"gema": 5},
+             "drops": {"gema": {"weight": 90, "count": 10}, "gato": {"weight": 10, "rarity": "raro"}}}},
+   "trade": {"items": ["gato"], "cost": {"gema": 5}}}
+  </script>
+  ```
+  - `dcShop.info()`, `buy(id, n)`, `open(caja, n)`, `use(id, n)`, `claim(vip)`
+  - `dcSave.save(datos)`, `load(jugador)`, `players()`, `like(jugador)`
+  - `dcTrade.offer(jugador, {doy: 1}, {quiero: 1})`, `accept(id)`, `cancel(id)`
+  - Todos devuelven promesas. También sirven `sale`, `vip`, `pity` y `cooldown`: la pecera los usa todos.
+- **Fragmentos que se compactan solos**: en inventarios, cofres, barriles, bóvedas, data centers y en el piso, cada 9 fragmentos de datos pasan a un núcleo y cada 9 datos de investigación a un **Archivo de investigación** (nuevo, vale por 9). Cada inventario deja 64 fragmentos sueltos. Los contratos de fragmentos aceptan núcleos. Se ajusta en Administración → Mundo.
+- **Balance**: la investigación crece menos que el procesamiento (el doble de datos da un 50 % más de puntos) y los nodos avanzados cuestan más; lo ya investigado se conserva. Los contratos escalan con tu data center, los logros pagan según su dificultad y *Primero en el ranking* pide una empresa de 50.000 DC.
+- **Arreglo**: los mobs se ven detrás de los hologramas y de la luz de las sirenas.
+- Administración → Servicios permite apagar las tiendas de las páginas.
 
 ## 2.16: puestos enemigos, reputación y aliados
 
