@@ -1,4 +1,4 @@
-# Create: Data Centers 2.13 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.14 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,13 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.14: reparación automática
+- **Estación de mantenimiento** (bloque nuevo): arregla sola los servidores del data center. Va **pegada al controlador**, o en cualquier parte de la red con un *Conector de red* encima.
+- Cada arreglo gasta un **Kit de reparación** y tarda 5 segundos (ajustable en Administración > Valor de datos). Se carga a mano o con embudos, conductos y brazos de Create. Primero arregla los que fallaron y después los más gastados.
+- **Clic derecho con la mano vacía** elige desde qué desgaste hace mantenimiento: 25 %, 50 % (por defecto), 70 % o solo los que fallaron. Agachado, saca los kits. Un comparador lee cuántos kits quedan.
+- Las gafas y la app *Monitor* muestran los kits, y te llega un mensaje cuando se acaban. Mientras haya kits no te avisa por cada servidor roto.
+- **Arreglo**: la app *Monitor* mostraba la lista de data centers vacía.
 
 ## 2.13: apariencia nueva y estilos para la PC
 - **Bloques con el estilo de Create**: carcasas de latón (control y red), cobre (agua y frío) y andesita (logística), y hierro oscuro para racks y energía. Todos son **simétricos**.
