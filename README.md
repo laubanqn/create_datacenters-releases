@@ -1,4 +1,4 @@
-# Create: Data Centers 2.12b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.13 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,15 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.13: apariencia nueva y estilos para la PC
+- **Bloques con el estilo de Create**: carcasas de latón (control y red), cobre (agua y frío) y andesita (logística), y hierro oscuro para racks y energía. Todos son **simétricos**.
+- **Torres de enfriamiento en 3D**: pileta con agua abajo, columnas y aletas, y arriba una chimenea con un ventilador que gira y suelta vapor mientras enfría. Las torres de mundos viejos se acomodan solas.
+- La **pantalla de la computadora** en el mundo ocupa todo el monitor.
+- **Estilos para la PC** (app *Personalizar*): Moderno, Oscuro, Frutiger Aero, 98, XP y Vaporwave. Cambian el escritorio, las ventanas, los botones, los campos de texto y las páginas web. Cada jugador elige el suyo.
+- En las páginas, los colores que puso el autor se respetan: el estilo cambia el fondo que quedó en blanco, los botones y las tarjetas. Las páginas HTML reciben el nombre del estilo en `window.dcStyle` y en `<html data-dc-style="aero">` (`modern`, `dark`, `aero`, `classic`, `luna`, `vapor`).
+- Con un estilo elegido, la Navidad sólo suma nieve y luces.
+- Las apps de otros mods siguen el estilo solas; una con colores propios devuelve `true` en `ownColors()`.
 
 ## 2.12: medidores para alquilar
 - **Tres medidores**: de **estrés** (SU), de **líquidos** (mB) y de **energía** (FE). Van en el medio de la línea: entra por atrás y sale por el frente (donde apunta la flecha). Con las gafas de Create o clic derecho con la mano vacía se ve cuánto pasa.
