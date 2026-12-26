@@ -1,4 +1,4 @@
-# Create: Data Centers 2.18b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.19 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,12 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.19: la historia de las empresas
+
+- Cada empresa tiene su lema, su origen y un **libro** en un atril en la recepción de sus data centers. Cuentan de dónde salieron y por qué se llevan bien o mal entre ellas. Te los podés llevar.
+- En Contratos → Empresas, pasá el mouse sobre un logo para ver el resumen. Tocar un logo en el mundo muestra de quién es y su lema.
+- Los data centers que ya estaban generados no tienen el libro.
 
 ## 2.18b: arreglo menor
 
