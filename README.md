@@ -1,4 +1,4 @@
-# Create: Data Centers 2.19 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.20 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,14 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.20: botones que ejecutan comandos
+
+- **Ejecutar un comando**: acción nueva para los botones de las páginas web. Solo funciona si el **dueño de la página es operador** (o si es su mundo y tiene trucos). Si no lo es, no pasa nada ni se cobra.
+- **Editor web**: elemento *Acción del host* → el bloque de comandos. Van uno por línea; `{player}` es el visitante y `@s` a quién le pasa (la visita, el host o cada jugador). También tiene precio, espera y usos por jugador.
+- **HTML**: `"dia": {"do": "command", "command": "/time set day"}` y `dcHost.run("dia")`. Para varios comandos, separalos con `\n`.
+- Puede usar los mismos comandos que un bloque de comandos: `/give`, `/tp`, `/effect`, `/function`... No `/op`, `/ban` ni `/stop`. Al guardar avisa si un comando está mal escrito, y si todos fallan no se cobra.
+- Cada uso queda anotado en el registro del server. Se apaga en Administración → Servicios → *Comandos en páginas*.
 
 ## 2.19: la historia de las empresas
 
