@@ -1,4 +1,4 @@
-# Create: Data Centers 2.22 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.23 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,10 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.23: subir archivos HTML
+
+- **Editor HTML → Subir archivo**: elegís un `.html` de tu computadora y se carga en el editor, en un sitio nuevo o reemplazando el código del que tenés abierto. No se publica hasta que tocás Guardar. Máximo 6 MB.
 
 ## 2.22: las páginas HTML se pueden mudar y borrar
 
