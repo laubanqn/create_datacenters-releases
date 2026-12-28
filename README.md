@@ -1,4 +1,4 @@
-# Create: Data Centers 2.20 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.21 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,11 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.21: separadores en el menú creativo
+
+- La pestaña del mod en el menú creativo está dividida en **secciones con título**: PCs, Componentes, Racks y servidores, Red, Energía, Enfriamiento, Datos e investigación, Logística y medidores, Casino y Empresas. Cada separador tiene su ícono, su color y lucecitas que parpadean, como el frente de un servidor.
+- Lo que sumen los addons va al final, en *Addons*. El buscador y JEI siguen igual.
 
 ## 2.20: botones que ejecutan comandos
 
