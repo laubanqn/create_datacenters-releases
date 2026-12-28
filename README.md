@@ -1,4 +1,4 @@
-# Create: Data Centers 2.25 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.25b (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,15 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.25b: cables y mangueras en los schematics
+
+- **Los racks ya no pierden sus cables ni sus mangueras** al copiarlos con un schematic. Los schematics guardados con versiones anteriores también se arreglan solos al construirlos.
+- **Espejar** un schematic (y girarlo) deja cada cable en su lugar; antes, al espejar, los cables apuntaban a cualquier lado.
+- Los **conectores** y los cables de piso ahora se copian con sus cables, y la **vista previa** muestra los cables donde van a quedar.
+- El rack se copia con su PDU y su switch (el cañón los pide), y ya no muestra servidores que no están. Los servidores no se copian.
+- Las pantallas web copian su página, y el módem su dirección.
+- También se mueven bien los cables con bloques de estructura. Los cables tendidos se guardan con más precisión lejos del centro del mundo.
 
 ## 2.25: recompensas de los logros
 
