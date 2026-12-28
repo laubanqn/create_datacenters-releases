@@ -1,4 +1,4 @@
-# Create: Data Centers 2.26 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.26b (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -83,6 +83,13 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
 
+## 2.26b: los schematics copian los servidores
+
+- Los racks se copian **con sus servidores adentro**, cada uno en su bahía, con las mismas piezas y con sus cables. También sirve con schematics guardados antes.
+- El cañón pide por cada servidor una **caja de computadora vacía y sus piezas** sueltas. No desarma computadoras ya armadas.
+- Los servidores salen nuevos: sin desgaste ni fallas, y sin energía cargada.
+- Arreglo: si un bloque necesitaba varios cables iguales, el cañón podía cobrar uno solo. Ahora los pide todos.
+
 ## 2.26: importar los Factory Gauges del mundo
 
 - En la app **Logística**, pestaña **WEB Gauges**, el botón **Importar del mundo** copia al tablero los Factory Gauges puestos en las redes de tus puertas de enlace: ítem, objetivo, dirección, flechas con sus cantidades, patrón de crafteo y la misma disposición que en la pared.
@@ -98,7 +105,7 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Los racks ya no pierden sus cables ni sus mangueras** al copiarlos con un schematic. Los schematics guardados con versiones anteriores también se arreglan solos al construirlos.
 - **Espejar** un schematic (y girarlo) deja cada cable en su lugar; antes, al espejar, los cables apuntaban a cualquier lado.
 - Los **conectores** y los cables de piso ahora se copian con sus cables, y la **vista previa** muestra los cables donde van a quedar.
-- El rack se copia con su PDU y su switch (el cañón los pide), y ya no muestra servidores que no están. Los servidores no se copian.
+- El rack se copia con su PDU y su switch (el cañón los pide), y ya no muestra servidores que no están.
 - Las pantallas web copian su página, y el módem su dirección.
 - También se mueven bien los cables con bloques de estructura. Los cables tendidos se guardan con más precisión lejos del centro del mundo.
 
