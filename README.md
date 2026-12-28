@@ -1,4 +1,4 @@
-# Create: Data Centers 2.25b (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.26 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,16 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.26: importar los Factory Gauges del mundo
+
+- En la app **Logística**, pestaña **WEB Gauges**, el botón **Importar del mundo** copia al tablero los Factory Gauges puestos en las redes de tus puertas de enlace: ítem, objetivo, dirección, flechas con sus cantidades, patrón de crafteo y la misma disposición que en la pared.
+- **No se pide nada dos veces**: la copia no pide mientras su gauge siga en el mundo. Si lo rompés, sigue la copia. Si lo movés, la copia lo reconoce.
+- Volver a importar actualiza las copias sin duplicarlas ni moverlas de lugar.
+- Los gauges puestos en un **Empaquetador** necesitan un **Módem de paquetes** tuyo pegado al Empaquetador o a su inventario.
+- Si a una receta le falta un ingrediente (su red no tiene puerta de enlace tuya), la copia queda en pausa.
+- Solo se encuentran los gauges en chunks cargados.
+- Arreglo: los WEB Gauges que reabastecen un módem seguían contando como "en camino" lo que ya había llegado y dejaban de pedir.
 
 ## 2.25b: cables y mangueras en los schematics
 
