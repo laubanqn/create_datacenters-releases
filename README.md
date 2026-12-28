@@ -1,4 +1,4 @@
-# Create: Data Centers 2.24 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.25 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -82,6 +82,11 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.25: recompensas de los logros
+
+- **Los logros pagan menos**: un cuarto de los DataCoins y la mitad de los puntos de investigación que antes.
+- **Administración → Empresas** tiene tres ajustes: *Logros: premios* (apagado, se consiguen igual pero no pagan nada), *Logros: DataCoins* y *Logros: investigación* (0 = nada, 1 = lo que pagaban antes).
 
 ## 2.24: fibra troncal
 
