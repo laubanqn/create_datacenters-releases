@@ -1,4 +1,4 @@
-# Create: Data Centers 2.23 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.24 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -18,7 +18,7 @@ Para compilar no hace falta bajarlos: Gradle descarga Create, NeoForge y las API
 1. **Mesa de ensamblaje**: poné una *Computadora* y colocale **placa madre, CPU, RAM, almacenamiento y fuente** (GPU opcional). La CPU tiene que entrar en el **socket** de la placa (S1/S2/S3), la RAM ser de su generación (DDR1-4) y la fuente cubrir el consumo. Hay CPUs de **alta frecuencia** (pocos hilos) y de **muchos hilos** (más lentas), y piezas tier 4 que necesitan **refrigeración por agua**.
 2. **Rack de servidores** (2 bloques): 8 bahías. Cada servidor se ve en 3D con su LED de estado y de actividad, y atrás tiene **su propio puerto de red** (izquierda) y **de energía** (derecha). En la GUI hay dos **ranuras extra**: una **PDU** (agrega una entrada de energía arriba atrás que alimenta todas las bahías) y un **Switch** (agrega un uplink arriba atrás que conecta todas las bahías a la red).
 3. **Energía**: conector de energía (alta tensión) → **Transformador** (aislador de arriba, o FE de otro mod) → 4 salidas → **PDU** (entrada arriba) → 8 tomas → *Cable de alimentación* → puerto de energía de cada servidor.
-4. **Red**: servidor → **Switch** (16 puertos) → **Controlador** (4 puertos atrás). El **Router** (4 puertos) conectado a la red le da internet al data center (lo necesitan la minería, las PCs y los sitios web). Si varios servidores comparten un cable, se reparten su ancho de banda (cobre 1000, fibra 16000 datos/t; energía: cobre 8192, alta tensión 65536, cable de alimentación 1024 FE/t).
+4. **Red**: servidor → **Switch** (16 puertos) → **Controlador** (4 puertos atrás). El **Router** (4 puertos) conectado a la red le da internet al data center (lo necesitan la minería, las PCs y los sitios web). Si varios servidores comparten un cable, se reparten su ancho de banda (cobre 1000, fibra 16000, fibra troncal 256000 datos/t; energía: cobre 8192, alta tensión 65536, cable de alimentación 1024 FE/t).
 5. **Cables** (igual que los de Create: Power Grid): clic derecho en un puerto y después en otro: el cable queda **colgado**. Para tenderlo **pegado** a pisos, paredes, techos o bandejas: clic en un puerto, después clic en puntos de las superficies (cada clic traza un tramo corto; la vista previa se ve **verde** si llega y **roja** si no) y terminá en un puerto. **Ctrl izquierdo** (configurable) hace un tramo recto. Las **bandejas portacables** (perforadas, se cuelgan del techo) sostienen el cable. Para **pintarlo**: tinte en la otra mano al tenderlo, o clic derecho con un tinte sobre el cable; balde de agua lo limpia. Agachado + clic al aire cancela y devuelve el cable.
 6. **Pinzas**: clic sobre un cable tendido lo corta; en un puerto corta sus cables (agachado: todo el equipo); en un empalme quita un carril.
 7. **Calor**: las *unidades de refrigeración* con agua enfrían el aire si tienen un conector de red cableado al switch o controlador.
@@ -82,6 +82,11 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.24: fibra troncal
+
+- **Cable de fibra troncal** (verde): 256.000 datos por tick, 16 veces la fibra, y hasta 48 bloques. Es para unir switches entre sí y con el controlador cuando hay muchos racks: un solo cable de fibra (16.000) no llega a llevar 3 racks de servidores extremos.
+- Se investiga en Infraestructura → **Fibra troncal** (60 puntos; pide Redes de fibra y Hardware pro). Receta para 4: 4 cables de fibra, 2 diamantes, 2 fragmentos de amatista y 1 chip procesador.
 
 ## 2.23: subir archivos HTML
 
