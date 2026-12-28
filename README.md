@@ -1,4 +1,4 @@
-# Create: Data Centers 2.27 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.28 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -8,6 +8,7 @@
 | [Create](https://modrinth.com/mod/create) | 6.0.0 o más (probado con 6.0.10) | **Obligatorio** | Todo el mod se apoya en Create |
 | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) | 2.6.28 (NeoForge 1.21.1) | Opcional | Canales de voz de Diddycord |
 | [MCEF](https://modrinth.com/mod/mcef) | 2.1.6 (NeoForge 1.21.1) | Opcional | Navegador Chromium, YouTube, páginas HTML y Pantalla web |
+| [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered) | 1.5.5 (NeoForge 1.21.1) | Opcional | Las paredes amortiguan el ruido de los data centers |
 | [WATERMeDIA](https://modrinth.com/mod/watermedia) | 2.0.x | Opcional | Imágenes, GIFs y videos en páginas y chats |
 
 Sin los opcionales el mod funciona igual: esas funciones muestran un aviso o un recuadro en su lugar.
@@ -82,6 +83,11 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.28: el ruido interactúa con el mundo
+
+- Con [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered) (opcional), el ruido de los data centers pasa por las paredes **amortiguado**, hace **eco** en los cuartos y **entra por las puertas y aberturas**. Se recalcula todo el tiempo: al construir una pared o abrir un hueco cambia enseguida.
+- Sin ese mod suena igual que antes: las paredes no lo frenan.
 
 ## 2.27: el ruido de los data centers
 
