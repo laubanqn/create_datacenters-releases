@@ -1,4 +1,4 @@
-# Create: Data Centers 2.29 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.30 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -83,6 +83,14 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.30: imágenes más grandes
+
+- El límite de las imágenes subidas a páginas web y de las **publicidades compartidas por el host** ahora se cambia en la app de administración, en *Servicios*:
+  - *Tamaño de las imágenes subidas (píxeles)*: 512 de fábrica, hasta 4096.
+  - *Peso de cada imagen subida (KB)*: 400 de fábrica, hasta 8192.
+- Cada imagen también tiene que entrar en el *Espacio para imágenes (KB)* del jugador (1024 de fábrica).
+- Si una imagen pesa de más, el aviso dice cuánto pesa y cuál es el límite.
 
 ## 2.29: la estación de mantenimiento limpia el polvo
 
