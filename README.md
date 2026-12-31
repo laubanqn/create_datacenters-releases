@@ -1,4 +1,4 @@
-# Create: Data Centers 2.28 (NeoForge 1.21.1, Create 6.0+)
+# Create: Data Centers 2.29 (NeoForge 1.21.1, Create 6.0+)
 
 ## Dependencias
 
@@ -83,6 +83,12 @@ Seis empresas simuladas (Nubeterra, PixelCorp, DataNorte, Quantix, Ferrobyte, Vo
 - **Inflación**: todo lo que pagan o gastan las empresas va por la inflación, y cada empresa cuenta como un poseedor más con su propio dinero, así un jugador solo no dispara los precios. El dinero que reciben sale de circulación.
 - **Administración**: pestañas *Empresas* (todos los ajustes, tirar/reparar empresas, eventos, probar un ataque rival), *Apps* (prender o apagar apps del escritorio para todos; las apagadas el servidor las rechaza) y *Configuraciones* (por defecto, un jugador, multijugador). Cada pestaña tiene *Volver a los valores por defecto*.
 - **Ocultar apps**: en Personalizar, cada jugador puede ocultar apps de su escritorio.
+
+## 2.29: la estación de mantenimiento limpia el polvo
+
+- La **Estación de mantenimiento** también **limpia los racks** de su data center: empieza por el más sucio y sigue hasta que ninguno llega a 25 % de polvo.
+- No gasta kits, y limpia y repara a la vez. Tarda lo mismo que una reparación: un rack cada 5 segundos.
+- Las estaciones que ya tenés lo hacen solas. En la app de administración se puede apagar (*Las estaciones limpian el polvo*).
 
 ## 2.28: el ruido interactúa con el mundo
 
